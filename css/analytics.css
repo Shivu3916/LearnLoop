@@ -1,0 +1,465 @@
+/* ══════════════════════════════════════════════════
+   LearnLoop — Analytics Page Styles
+   analytics.css — chart & analytics-specific only
+   ══════════════════════════════════════════════════ */
+
+/* ── Time Filter Buttons ── */
+.time-filter-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.time-filter-btn {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.time-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-light);
+  background: rgba(26, 110, 255, 0.1);
+}
+
+.time-filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Analytics Layout Grids ── */
+.analytics-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.analytics-three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1200px) {
+  .analytics-three-col { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .analytics-two-col,
+  .analytics-three-col { grid-template-columns: 1fr; }
+}
+
+/* ── Chart Card Wrapper ── */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+}
+
+.chart-title .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* ── SVG Bar Chart Container ── */
+.bar-chart-wrap {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.bar-chart-wrap svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* SVG bar hover effect */
+.bar-rect {
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.bar-rect:hover {
+  filter: brightness(1.35);
+}
+
+/* ── SVG Tooltip ── */
+.svg-tooltip {
+  position: absolute;
+  background: var(--bg-card2);
+  border: 1px solid var(--accent);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 50;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(26, 110, 255, 0.3);
+}
+
+.svg-tooltip.visible {
+  opacity: 1;
+}
+
+/* ── Horizontal Bar Chart (Subject Accuracy) ── */
+.h-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.h-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.h-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 130px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.h-bar-label .subj-emoji {
+  font-size: 15px;
+}
+
+.h-bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.h-bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  width: 0%;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.h-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.6);
+}
+
+.h-bar-fill.bio   { background: linear-gradient(90deg, #00e676, #00bcd4); }
+.h-bar-fill.phy   { background: linear-gradient(90deg, #1a6eff, #4d8eff); }
+.h-bar-fill.maths { background: linear-gradient(90deg, #00d4ff, #00a8cc); }
+.h-bar-fill.chem  { background: linear-gradient(90deg, #ff9800, #ff5722); }
+.h-bar-fill.hist  { background: linear-gradient(90deg, #9c27b0, #673ab7); }
+.h-bar-fill.cs    { background: linear-gradient(90deg, #2196f3, #1565c0); }
+
+.h-bar-pct {
+  width: 42px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+/* ── Donut Chart ── */
+.donut-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.donut-svg-container {
+  position: relative;
+  width: 180px;
+  height: 180px;
+}
+
+.donut-svg-container svg {
+  width: 100%;
+  height: 100%;
+}
+
+.donut-center-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.donut-avg {
+  font-size: 26px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+
+.donut-avg-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.donut-segment {
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.donut-segment:hover {
+  opacity: 0.8;
+}
+
+.donut-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  width: 100%;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-pct {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-left: auto;
+}
+
+/* ── Streak Calendar ── */
+.streak-calendar {
+  margin-top: 4px;
+}
+
+.cal-day-headers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.cal-day-header {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  position: relative;
+  cursor: default;
+  transition: transform 0.15s;
+}
+
+.cal-cell:hover { transform: scale(1.2); }
+
+.cal-cell.empty { background: transparent; }
+.cal-cell.none  { background: rgba(255, 255, 255, 0.05); }
+.cal-cell.low   { background: rgba(26, 110, 255, 0.25); }
+.cal-cell.med   { background: rgba(26, 110, 255, 0.5); }
+.cal-cell.high  { background: rgba(26, 110, 255, 0.8); }
+.cal-cell.peak  { background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); }
+
+.cal-cell-num {
+  position: absolute;
+  bottom: 1px;
+  right: 2px;
+  font-size: 7px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ── Line Chart (Memory Retention) ── */
+.line-chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.line-chart-wrap svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.line-legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.line-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.line-legend-dash {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+/* ── Insight Cards ── */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .insight-grid { grid-template-columns: 1fr; }
+}
+
+.insight-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.insight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.insight-card.strong { border-left: 3px solid var(--success); }
+.insight-card.warn   { border-left: 3px solid var(--warning); }
+.insight-card.streak { border-left: 3px solid var(--orange); }
+
+.insight-icon {
+  font-size: 26px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.insight-body {}
+.insight-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.insight-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ── Vertical Bar Chart (Study Time per Subject) ── */
+.v-bar-chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.v-bar-chart-wrap svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+/* ── Utility ── */
+.full-width-card {
+  margin-bottom: 24px;
+}
+
+.chart-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}

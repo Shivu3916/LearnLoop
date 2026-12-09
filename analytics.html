@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/analytics.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item active" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<main class="main">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Analytics 📈</h1>
+      <p>Track your active recall, study volume, and retention trends</p>
+    </div>
+    <div class="topbar-right">
+      <div class="time-filter-group">
+        <button class="time-filter-btn active" onclick="setTimeFilter(this, '7d')">7 Days</button>
+        <button class="time-filter-btn" onclick="setTimeFilter(this, '30d')">30 Days</button>
+        <button class="time-filter-btn" onclick="setTimeFilter(this, '3m')">3 Months</button>
+        <button class="time-filter-btn" onclick="setTimeFilter(this, 'all')">All Time</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🃏</div>
+      <div class="stat-value">87</div>
+      <div class="stat-label">Cards Reviewed This Week</div>
+      <div class="stat-change up">↑ +14 vs last week</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-value">42h</div>
+      <div class="stat-label">Study Hours This Month</div>
+      <div class="stat-change up">↑ On track (goal: 50h)</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-value">84%</div>
+      <div class="stat-label">Quiz Accuracy Trend</div>
+      <div class="stat-change up">↑ +6% this month</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value">12 days</div>
+      <div class="stat-label">Longest Streak Record</div>
+      <div class="stat-change up">Current: 7 days</div>
+    </div>
+  </div>
+
+  <!-- Study Activity Chart (Bar Chart) -->
+  <div class="chart-card">
+    <div class="chart-card-header">
+      <div class="chart-title">
+        <span class="dot"></span>
+        Daily Study Activity (Cards Reviewed — Last 14 Days)
+      </div>
+      <span class="text-sm text-muted">Nov 1 – Nov 14</span>
+    </div>
+    <div class="bar-chart-wrap" id="barChartContainer">
+      <svg id="activityBarChart" viewBox="0 0 800 220" preserveAspectRatio="none">
+        <!-- SVG drawn by JS -->
+      </svg>
+      <div class="svg-tooltip" id="chartTooltip"></div>
+    </div>
+  </div>
+
+  <!-- Two Columns: Subject Accuracy + Quiz Performance -->
+  <div class="analytics-two-col">
+
+    <!-- Subject Accuracy -->
+    <div class="chart-card" style="margin-bottom:0;">
+      <div class="chart-card-header">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Subject Accuracy Breakdown
+        </div>
+      </div>
+      <div class="h-bar-list">
+        <div class="h-bar-row">
+          <div class="h-bar-label"><span class="subj-emoji">📐</span> Mathematics</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill maths" style="width: 90%;"></div>
+          </div>
+          <div class="h-bar-pct">90%</div>
+        </div>
+        <div class="h-bar-row">
+          <div class="h-bar-label"><span class="subj-emoji">💻</span> Comp Sci</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill cs" style="width: 85%;"></div>
+          </div>
+          <div class="h-bar-pct">85%</div>
+        </div>
+        <div class="h-bar-row">
+          <div class="h-bar-label"><span class="subj-emoji">🌱</span> Biology</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill bio" style="width: 82%;"></div>
+          </div>
+          <div class="h-bar-pct">82%</div>
+        </div>
+        <div class="h-bar-row">
+          <div class="h-bar-label"><span class="subj-emoji">🏛️</span> History</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill hist" style="width: 75%;"></div>
+          </div>
+          <div class="h-bar-pct">75%</div>
+        </div>
+        <div class="h-bar-row">
+          <div class="h-bar-label"><span class="subj-emoji">⚡</span> Physics</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill phy" style="width: 71%;"></div>
+          </div>
+          <div class="h-bar-pct">71%</div>
+        </div>
+        <div class="h-bar-row">
+          <div class="h-bar-label"><span class="subj-emoji">🧪</span> Chemistry</div>
+          <div class="h-bar-track">
+            <div class="h-bar-fill chem" style="width: 68%;"></div>
+          </div>
+          <div class="h-bar-pct">68%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quiz Performance Donut -->
+    <div class="chart-card" style="margin-bottom:0;">
+      <div class="chart-card-header">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Quiz Performance Tiers
+        </div>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut-svg-container">
+          <svg viewBox="0 0 100 100">
+            <!-- Background circle -->
+            <circle cx="50" cy="50" r="38" fill="transparent" stroke="rgba(255,255,255,0.06)" stroke-width="12" />
+            <!-- Segments: Excellent (28%), Good (45%), Average (20%), Needs Work (7%) -->
+            <!-- Perimeter = 2 * PI * 38 ≈ 238.76 -->
+            <!-- Excellent: 28% = 66.85 -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="transparent" stroke="#00e676" stroke-width="12"
+              stroke-dasharray="66.85 238.76" stroke-dashoffset="0" transform="rotate(-90 50 50)" />
+            <!-- Good: 45% = 107.44 -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="transparent" stroke="#1a6eff" stroke-width="12"
+              stroke-dasharray="107.44 238.76" stroke-dashoffset="-66.85" transform="rotate(-90 50 50)" />
+            <!-- Average: 20% = 47.75 -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="transparent" stroke="#ff9800" stroke-width="12"
+              stroke-dasharray="47.75 238.76" stroke-dashoffset="-174.29" transform="rotate(-90 50 50)" />
+            <!-- Needs Work: 7% = 16.71 -->
+            <circle class="donut-segment" cx="50" cy="50" r="38" fill="transparent" stroke="#ff4466" stroke-width="12"
+              stroke-dasharray="16.71 238.76" stroke-dashoffset="-222.04" transform="rotate(-90 50 50)" />
+          </svg>
+          <div class="donut-center-text">
+            <span class="donut-avg">84%</span>
+            <span class="donut-avg-label">Avg Accuracy</span>
+          </div>
+        </div>
+
+        <div class="donut-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#00e676;"></div>
+            <span>Excellent (≥90%)</span>
+            <span class="legend-pct">28%</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#1a6eff;"></div>
+            <span>Good (70-89%)</span>
+            <span class="legend-pct">45%</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#ff9800;"></div>
+            <span>Average (50-69%)</span>
+            <span class="legend-pct">20%</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#ff4466;"></div>
+            <span>Needs Work (&lt;50%)</span>
+            <span class="legend-pct">7%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /analytics-two-col -->
+
+  <!-- Three Columns: Streak Calendar + Study Time By Subject + Memory Retention -->
+  <div class="analytics-three-col mt-24">
+
+    <!-- Streak Heatmap -->
+    <div class="chart-card" style="margin-bottom:0;">
+      <div class="chart-card-header">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Study Calendar (Nov)
+        </div>
+      </div>
+      <div class="streak-calendar">
+        <div class="cal-day-headers">
+          <div class="cal-day-header">M</div>
+          <div class="cal-day-header">T</div>
+          <div class="cal-day-header">W</div>
+          <div class="cal-day-header">T</div>
+          <div class="cal-day-header">F</div>
+          <div class="cal-day-header">S</div>
+          <div class="cal-day-header">S</div>
+        </div>
+        <div class="cal-grid" id="fullCalGrid"></div>
+      </div>
+    </div>
+
+    <!-- Study Time By Subject (Vertical Mini Bar) -->
+    <div class="chart-card" style="margin-bottom:0;">
+      <div class="chart-card-header">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Time by Subject (Hours)
+        </div>
+      </div>
+      <div style="height:170px;">
+        <svg viewBox="0 0 280 160" style="width:100%;height:100%;">
+          <!-- Grid lines -->
+          <line x1="20" y1="120" x2="270" y2="120" stroke="rgba(255,255,255,0.06)" />
+          <line x1="20" y1="70" x2="270" y2="70" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
+          <line x1="20" y1="20" x2="270" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
+          <!-- Bars: Bio 8h, Phy 12h, Maths 9h, Chem 7h, Hist 4h, CS 11h (scale max 14h = 100px) -->
+          <!-- Bar 1: Bio -->
+          <rect x="30" y="63" width="22" height="57" rx="3" fill="#00e676" />
+          <text x="41" y="135" fill="var(--text-muted)" font-size="9" text-anchor="middle">Bio</text>
+          <text x="41" y="58" fill="#fff" font-size="9" text-anchor="middle">8h</text>
+
+          <!-- Bar 2: Phy -->
+          <rect x="72" y="34" width="22" height="86" rx="3" fill="#1a6eff" />
+          <text x="83" y="135" fill="var(--text-muted)" font-size="9" text-anchor="middle">Phy</text>
+          <text x="83" y="29" fill="#fff" font-size="9" text-anchor="middle">12h</text>
+
+          <!-- Bar 3: Maths -->
+          <rect x="114" y="56" width="22" height="64" rx="3" fill="#00d4ff" />
+          <text x="125" y="135" fill="var(--text-muted)" font-size="9" text-anchor="middle">Math</text>
+          <text x="125" y="51" fill="#fff" font-size="9" text-anchor="middle">9h</text>
+
+          <!-- Bar 4: Chem -->
+          <rect x="156" y="70" width="22" height="50" rx="3" fill="#ff9800" />
+          <text x="167" y="135" fill="var(--text-muted)" font-size="9" text-anchor="middle">Chem</text>
+          <text x="167" y="65" fill="#fff" font-size="9" text-anchor="middle">7h</text>
+
+          <!-- Bar 5: Hist -->
+          <rect x="198" y="91" width="22" height="29" rx="3" fill="#9c27b0" />
+          <text x="209" y="135" fill="var(--text-muted)" font-size="9" text-anchor="middle">Hist</text>
+          <text x="209" y="86" fill="#fff" font-size="9" text-anchor="middle">4h</text>
+
+          <!-- Bar 6: CS -->
+          <rect x="240" y="41" width="22" height="79" rx="3" fill="#2196f3" />
+          <text x="251" y="135" fill="var(--text-muted)" font-size="9" text-anchor="middle">CS</text>
+          <text x="251" y="36" fill="#fff" font-size="9" text-anchor="middle">11h</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Retention Curve (Ebbinghaus) -->
+    <div class="chart-card" style="margin-bottom:0;">
+      <div class="chart-card-header">
+        <div class="chart-title">
+          <span class="dot"></span>
+          Retention Rate (7-Day Curve)
+        </div>
+      </div>
+      <div class="line-chart-wrap">
+        <svg viewBox="0 0 280 140" style="width:100%;height:140px;">
+          <!-- Grid lines -->
+          <line x1="25" y1="110" x2="270" y2="110" stroke="rgba(255,255,255,0.06)" />
+          <line x1="25" y1="65" x2="270" y2="65" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
+          <line x1="25" y1="20" x2="270" y2="20" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3,3" />
+
+          <!-- Without Active Recall Line (red/orange, dropping fast) -->
+          <!-- Pts: D1:95%, D2:75%, D3:65%, D4:58%, D5:55%, D7:50% -->
+          <!-- Y: 100% = 20, 0% = 110 -->
+          <polyline fill="none" stroke="#ff4466" stroke-width="2" stroke-dasharray="4,4"
+            points="35,24.5 75,42.5 115,51.5 155,57.8 195,60.5 255,65" />
+
+          <!-- With LearnLoop Active Recall Line (cyan/green, stays high) -->
+          <!-- Pts: D1:95%, D2:85%, D3:88%, D4:84%, D5:87%, D7:90% -->
+          <polyline fill="none" stroke="#00d4ff" stroke-width="2.5"
+            points="35,24.5 75,33.5 115,30.8 155,34.4 195,31.7 255,29" />
+
+          <!-- X axis points labels -->
+          <text x="35" y="125" fill="var(--text-muted)" font-size="8" text-anchor="middle">Day 1</text>
+          <text x="75" y="125" fill="var(--text-muted)" font-size="8" text-anchor="middle">Day 2</text>
+          <text x="115" y="125" fill="var(--text-muted)" font-size="8" text-anchor="middle">Day 3</text>
+          <text x="155" y="125" fill="var(--text-muted)" font-size="8" text-anchor="middle">Day 4</text>
+          <text x="195" y="125" fill="var(--text-muted)" font-size="8" text-anchor="middle">Day 5</text>
+          <text x="255" y="125" fill="var(--text-muted)" font-size="8" text-anchor="middle">Day 7</text>
+        </svg>
+        <div class="line-legend">
+          <div class="line-legend-item">
+            <div class="line-legend-dash" style="background:#00d4ff;"></div>
+            <span>With LearnLoop (89%)</span>
+          </div>
+          <div class="line-legend-item">
+            <div class="line-legend-dash" style="background:#ff4466;"></div>
+            <span>No Revision (50%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /analytics-three-col -->
+
+  <!-- Learning Insights Card -->
+  <div class="chart-card mt-24">
+    <div class="chart-card-header">
+      <div class="chart-title">
+        <span class="dot"></span>
+        AI-Powered Learning Insights
+      </div>
+    </div>
+    <div class="insight-grid">
+      <div class="insight-card strong">
+        <div style="font-size:26px;">🌟</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px;color:#00e676;">Strong Subject: Mathematics</div>
+          <p class="text-sm text-muted">90% accuracy across 35 cards reviewed. You have mastered Calculus integration techniques!</p>
+        </div>
+      </div>
+      <div class="insight-card warn">
+        <div style="font-size:26px;">⚠️</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px;color:#ff9800;">Needs Attention: Chemistry</div>
+          <p class="text-sm text-muted">Accuracy dipped to 68% on Organic Reactions. Consider scheduling a quick 10-card recall drill.</p>
+        </div>
+      </div>
+      <div class="insight-card info">
+        <div style="font-size:26px;">🔥</div>
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:3px;color:var(--cyan);">Streak Milestone Ahead</div>
+          <p class="text-sm text-muted">5 more consecutive study days needed to beat your personal best of 12 days! Keep it going.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/shared.js"></script>
+<script>
+  function setTimeFilter(btn, range) {
+    document.querySelectorAll('.time-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    showToast('Updated analytics for ' + btn.textContent, 'info');
+  }
+
+  // Draw Activity SVG Bar Chart
+  (function drawActivityChart() {
+    const svg = document.getElementById('activityBarChart');
+    const tooltip = document.getElementById('chartTooltip');
+    const data = [12, 8, 15, 20, 18, 0, 5, 22, 19, 14, 17, 21, 16, 18];
+    const days = ['1 Nov', '2 Nov', '3 Nov', '4 Nov', '5 Nov', '6 Nov', '7 Nov', '8 Nov', '9 Nov', '10 Nov', '11 Nov', '12 Nov', '13 Nov', '14 Nov'];
+
+    const chartW = 800;
+    const chartH = 220;
+    const padL = 40;
+    const padR = 20;
+    const padB = 30;
+    const padT = 20;
+    const maxVal = 25;
+
+    let html = `
+      <defs>
+        <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00d4ff"/>
+          <stop offset="100%" stop-color="#1a6eff"/>
+        </linearGradient>
+      </defs>
+    `;
+
+    // Horizontal grid lines
+    for (let v = 0; v <= maxVal; v += 5) {
+      const y = chartH - padB - (v / maxVal) * (chartH - padT - padB);
+      html += `
+        <line x1="${padL}" y1="${y}" x2="${chartW - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" />
+        <text x="${padL - 8}" y="${y + 4}" fill="var(--text-muted)" font-size="10" text-anchor="end">${v}</text>
+      `;
+    }
+
+    const availableW = chartW - padL - padR;
+    const barWidth = 32;
+    const step = availableW / data.length;
+
+    data.forEach((val, i) => {
+      const x = padL + i * step + (step - barWidth) / 2;
+      const barH = (val / maxVal) * (chartH - padT - padB);
+      const y = chartH - padB - barH;
+
+      html += `
+        <rect class="bar-rect" x="${x}" y="${y}" width="${barWidth}" height="${barH}" rx="4"
+          fill="url(#barGrad)" data-val="${val}" data-day="${days[i]}" />
+        <text x="${x + barWidth / 2}" y="${chartH - 10}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${days[i]}</text>
+      `;
+    });
+
+    svg.innerHTML = html;
+
+    // Tooltip listeners
+    svg.querySelectorAll('.bar-rect').forEach(rect => {
+      rect.addEventListener('mouseenter', (e) => {
+        const val = rect.getAttribute('data-val');
+        const day = rect.getAttribute('data-day');
+        tooltip.innerHTML = `<strong>${val} cards</strong><br><span style="font-size:10px;color:var(--text-muted);">${day}</span>`;
+        tooltip.classList.add('visible');
+        const rRect = rect.getBoundingClientRect();
+        const pRect = svg.parentElement.getBoundingClientRect();
+        tooltip.style.left = (rRect.left - pRect.left + rRect.width / 2 - 30) + 'px';
+        tooltip.style.top = (rRect.top - pRect.top - 45) + 'px';
+      });
+      rect.addEventListener('mouseleave', () => {
+        tooltip.classList.remove('visible');
+      });
+    });
+  })();
+
+  // Build Streak Calendar Grid
+  (function buildMonthHeatmap() {
+    const grid = document.getElementById('fullCalGrid');
+    const activityLevels = {
+      1: 'low', 2: 'low', 3: 'med', 4: 'none', 5: 'high', 6: 'med', 7: 'peak',
+      8: 'high', 9: 'none', 10: 'low', 11: 'med', 12: 'high', 13: 'peak', 14: 'med'
+    };
+
+    // Nov 2026 starts on Sunday (day 7 in Mon-Sun). Empty cells: 6
+    for (let e = 0; e < 6; e++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-cell empty';
+      grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= 30; d++) {
+      const cell = document.createElement('div');
+      const lv = activityLevels[d] || (d > 14 ? 'none' : 'none');
+      cell.className = 'cal-cell ' + lv;
+      if (d === 13) cell.style.outline = '2px solid var(--cyan)';
+      cell.innerHTML = `<span class="cal-cell-num">${d}</span>`;
+      grid.appendChild(cell);
+    }
+  })();
+</script>
+</body>
+</html>
+

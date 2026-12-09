@@ -1,0 +1,290 @@
+/* ══════════════════════════════════════════════════
+   LearnLoop — Achievements Styles
+   css/achievements.css
+   ══════════════════════════════════════════════════ */
+
+/* ── Profile Banner ── */
+.profile-banner {
+  background: linear-gradient(135deg, #091d3d 0%, #061329 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-banner::after {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(26, 110, 255, 0.25), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.profile-avatar-large {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px var(--accent-glow);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+.profile-details {
+  flex: 1;
+}
+
+.profile-name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.profile-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.xp-bar-container {
+  max-width: 460px;
+  margin: 10px 0;
+}
+
+.xp-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.profile-stat-pills {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.profile-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ── Filter Bar ── */
+.badge-filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.badge-filter-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.badge-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.badge-filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+/* ── Badge Grid (24 Badges) ── */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 1100px) {
+  .badge-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 750px) {
+  .badge-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .badge-grid { grid-template-columns: 1fr; }
+}
+
+.badge-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.badge-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Earned Badge */
+.badge-card.earned {
+  border-color: rgba(255, 215, 64, 0.35);
+  box-shadow: 0 4px 18px rgba(255, 215, 64, 0.08);
+}
+
+.badge-card.earned:hover {
+  border-color: #ffd740;
+  box-shadow: 0 6px 24px rgba(255, 215, 64, 0.2);
+}
+
+/* Locked Badge */
+.badge-card.locked {
+  opacity: 0.55;
+  filter: grayscale(0.85);
+  border-style: dashed;
+}
+
+.badge-card.locked:hover {
+  opacity: 0.8;
+  filter: grayscale(0.4);
+}
+
+.badge-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.badge-card.locked .badge-icon::after {
+  content: '🔒';
+  position: absolute;
+  bottom: -4px;
+  right: -8px;
+  font-size: 14px;
+}
+
+.badge-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.badge-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.badge-reward {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(255, 215, 64, 0.12);
+  color: #ffd740;
+  border: 1px solid rgba(255, 215, 64, 0.25);
+}
+
+.badge-card.locked .badge-reward {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Leaderboard Card ── */
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card2);
+  border: 1px solid var(--border-soft);
+  transition: all 0.2s ease;
+}
+
+.leaderboard-item.me {
+  border-color: var(--accent);
+  background: rgba(26, 110, 255, 0.12);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.rank-badge {
+  font-size: 18px;
+  font-weight: 800;
+  width: 32px;
+  text-align: center;
+}
+
+.leader-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.leader-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.leader-xp {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--cyan);
+}
+

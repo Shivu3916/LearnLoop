@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievements — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/achievements.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item active" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<main class="main">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Achievements 🏆</h1>
+      <p>Celebrate your active recall streaks, milestones, and mastery</p>
+    </div>
+    <div class="topbar-right">
+      <div class="badge badge-yellow" style="font-size:14px;padding:6px 16px;">
+        <span>⚡ 2,840 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Banner -->
+  <div class="profile-banner">
+    <div class="profile-avatar-large">S</div>
+    <div class="profile-details">
+      <div class="profile-name-row">
+        <h2 class="profile-name">Student</h2>
+        <span class="badge badge-blue">Level 12 Scholar</span>
+      </div>
+      <div class="xp-bar-container">
+        <div class="xp-label-row">
+          <span>Progress to Level 13</span>
+          <span style="font-weight:700;color:var(--cyan);">2,840 / 3,000 XP</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 94.6%;"></div>
+        </div>
+      </div>
+      <div class="profile-stat-pills">
+        <span class="profile-pill">🔥 7-Day Streak</span>
+        <span class="profile-pill">🃏 142 Cards Reviewed</span>
+        <span class="profile-pill">🏆 18 Badges Earned</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🎓</div>
+      <div class="stat-value">Level 12</div>
+      <div class="stat-label">Current Scholar Rank</div>
+      <div class="stat-change up">160 XP to Level 13</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-value">2,840</div>
+      <div class="stat-label">Total Lifetime XP</div>
+      <div class="stat-change up">+320 this week</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-icon">🏅</div>
+      <div class="stat-value">18 / 24</div>
+      <div class="stat-label">Badges Unlocked</div>
+      <div class="stat-change up">75% unlocked</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-icon">📅</div>
+      <div class="stat-value">43</div>
+      <div class="stat-label">Total Days Studied</div>
+      <div class="stat-change up">Consistency score: 91%</div>
+    </div>
+  </div>
+
+  <!-- Badges Section -->
+  <div class="section-header">
+    <div class="section-title">
+      <span class="dot"></span>
+      Badges &amp; Milestones
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="badge-filter-bar">
+    <button class="badge-filter-btn active" onclick="filterBadges(this, 'all')">All (24)</button>
+    <button class="badge-filter-btn" onclick="filterBadges(this, 'streak')">Streaks</button>
+    <button class="badge-filter-btn" onclick="filterBadges(this, 'study')">Study</button>
+    <button class="badge-filter-btn" onclick="filterBadges(this, 'quizzes')">Quizzes</button>
+    <button class="badge-filter-btn" onclick="filterBadges(this, 'special')">Special</button>
+  </div>
+
+  <!-- 24 Badge Cards Grid -->
+  <div class="badge-grid" id="badgeGrid">
+
+    <!-- Earned 18 -->
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">🔥</div>
+      <div class="badge-title">First Flame</div>
+      <div class="badge-desc">Complete your very first study session</div>
+      <div class="badge-reward">+50 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">📚</div>
+      <div class="badge-title">Bookworm</div>
+      <div class="badge-desc">Review 50 flashcards across all decks</div>
+      <div class="badge-reward">+100 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="quizzes">
+      <div class="badge-icon">🧠</div>
+      <div class="badge-title">Mind Sharp</div>
+      <div class="badge-desc">Score 90%+ on any AI-generated quiz</div>
+      <div class="badge-reward">+150 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">⚡</div>
+      <div class="badge-title">Speed Learner</div>
+      <div class="badge-desc">Complete 5 cards in under 2 minutes</div>
+      <div class="badge-reward">+75 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="special">
+      <div class="badge-icon">🌅</div>
+      <div class="badge-title">Early Bird</div>
+      <div class="badge-desc">Complete a study session before 8:00 AM</div>
+      <div class="badge-reward">+100 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="quizzes">
+      <div class="badge-icon">🎯</div>
+      <div class="badge-title">Bullseye</div>
+      <div class="badge-desc">Score a perfect 10/10 on a standard quiz</div>
+      <div class="badge-reward">+200 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="streak">
+      <div class="badge-icon">🔄</div>
+      <div class="badge-title">Loop Starter</div>
+      <div class="badge-desc">Study 7 consecutive days in LearnLoop</div>
+      <div class="badge-reward">+150 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">📖</div>
+      <div class="badge-title">Chapter Champion</div>
+      <div class="badge-desc">Complete all cards in a subject chapter</div>
+      <div class="badge-reward">+200 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="streak">
+      <div class="badge-icon">🌟</div>
+      <div class="badge-title">Star Student</div>
+      <div class="badge-desc">Maintain a 7-day revision streak</div>
+      <div class="badge-reward">+250 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="special">
+      <div class="badge-icon">💡</div>
+      <div class="badge-title">Light Bulb</div>
+      <div class="badge-desc">Ask the LearnLoop AI assistant 10 questions</div>
+      <div class="badge-reward">+100 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">🚀</div>
+      <div class="badge-title">Blast Off</div>
+      <div class="badge-desc">Study 3 or more different subjects in one day</div>
+      <div class="badge-reward">+150 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="quizzes">
+      <div class="badge-icon">🏅</div>
+      <div class="badge-title">Quiz Master</div>
+      <div class="badge-desc">Complete 10 different active recall quizzes</div>
+      <div class="badge-reward">+200 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="streak">
+      <div class="badge-icon">⏰</div>
+      <div class="badge-title">Consistent</div>
+      <div class="badge-desc">Log 14 total days of active revision</div>
+      <div class="badge-reward">+300 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="special">
+      <div class="badge-icon">🌊</div>
+      <div class="badge-title">Flow State</div>
+      <div class="badge-desc">Study for 2 unbroken hours with high focus</div>
+      <div class="badge-reward">+250 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="special">
+      <div class="badge-icon">📊</div>
+      <div class="badge-title">Analyst</div>
+      <div class="badge-desc">Review your memory retention analytics 5 times</div>
+      <div class="badge-reward">+75 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">🔗</div>
+      <div class="badge-title">Subject Linker</div>
+      <div class="badge-desc">Add 5 custom subjects to your library</div>
+      <div class="badge-reward">+100 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="study">
+      <div class="badge-icon">🎓</div>
+      <div class="badge-title">Scholar</div>
+      <div class="badge-desc">Review 100 flashcards with Spaced Repetition</div>
+      <div class="badge-reward">+300 XP</div>
+    </div>
+
+    <div class="badge-card earned" data-cat="quizzes">
+      <div class="badge-icon">🏆</div>
+      <div class="badge-title">Top of Class</div>
+      <div class="badge-desc">Score 90%+ on 5 distinct subject quizzes</div>
+      <div class="badge-reward">+500 XP</div>
+    </div>
+
+    <!-- Locked 6 -->
+    <div class="badge-card locked" data-cat="special">
+      <div class="badge-icon">🌙</div>
+      <div class="badge-title">Night Owl</div>
+      <div class="badge-desc">Complete a study session after midnight</div>
+      <div class="badge-reward">+100 XP</div>
+    </div>
+
+    <div class="badge-card locked" data-cat="streak">
+      <div class="badge-icon">💎</div>
+      <div class="badge-title">Diamond Streak</div>
+      <div class="badge-desc">Achieve an incredible 30-day continuous streak</div>
+      <div class="badge-reward">+1,000 XP</div>
+    </div>
+
+    <div class="badge-card locked" data-cat="study">
+      <div class="badge-icon">🧩</div>
+      <div class="badge-title">Perfect Memory</div>
+      <div class="badge-desc">Review 500 cards with &gt;90% accuracy</div>
+      <div class="badge-reward">+500 XP</div>
+    </div>
+
+    <div class="badge-card locked" data-cat="quizzes">
+      <div class="badge-icon">📝</div>
+      <div class="badge-title">Quiz Inventor</div>
+      <div class="badge-desc">Generate 20 custom AI quizzes on novel topics</div>
+      <div class="badge-reward">+300 XP</div>
+    </div>
+
+    <div class="badge-card locked" data-cat="special">
+      <div class="badge-icon">🎪</div>
+      <div class="badge-title">Showoff</div>
+      <div class="badge-desc">Export and share 3 completed quiz scorecards</div>
+      <div class="badge-reward">+150 XP</div>
+    </div>
+
+    <div class="badge-card locked" data-cat="study">
+      <div class="badge-icon">🌍</div>
+      <div class="badge-title">Subject Master</div>
+      <div class="badge-desc">Reach 90%+ mastery in every enrolled subject</div>
+      <div class="badge-reward">+800 XP</div>
+    </div>
+
+  </div><!-- /badgeGrid -->
+
+  <!-- Weekly Leaderboard Card -->
+  <div class="card mt-24">
+    <div class="section-header">
+      <div class="section-title">
+        <span class="dot"></span>
+        Weekly Leaderboard (Study Group)
+      </div>
+      <span class="text-sm text-muted">Resets in 2 days</span>
+    </div>
+
+    <div class="leaderboard-list">
+      <div class="leaderboard-item">
+        <div class="rank-badge">🥇</div>
+        <div class="leader-avatar" style="background:#ffd740;color:#000;">AK</div>
+        <div class="leader-name">Alex K.</div>
+        <div class="badge badge-yellow">540 XP this week</div>
+      </div>
+
+      <div class="leaderboard-item me">
+        <div class="rank-badge">🥈</div>
+        <div class="leader-avatar" style="background:var(--accent);color:#fff;">S</div>
+        <div class="leader-name">You (Student) <span class="badge badge-blue" style="margin-left:6px;">You</span></div>
+        <div class="badge badge-blue">320 XP this week</div>
+      </div>
+
+      <div class="leaderboard-item">
+        <div class="rank-badge">🥉</div>
+        <div class="leader-avatar" style="background:#ff9800;color:#fff;">PR</div>
+        <div class="leader-name">Priya R.</div>
+        <div class="badge badge-orange">290 XP this week</div>
+      </div>
+
+      <div class="leaderboard-item">
+        <div class="rank-badge">4</div>
+        <div class="leader-avatar">SM</div>
+        <div class="leader-name">Sam M.</div>
+        <span class="text-muted text-sm">240 XP</span>
+      </div>
+
+      <div class="leaderboard-item">
+        <div class="rank-badge">5</div>
+        <div class="leader-avatar">JT</div>
+        <div class="leader-name">Jordan T.</div>
+        <span class="text-muted text-sm">180 XP</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="js/shared.js"></script>
+<script>
+  function filterBadges(btn, category) {
+    document.querySelectorAll('.badge-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const cards = document.querySelectorAll('.badge-card');
+    cards.forEach(card => {
+      if (category === 'all' || card.getAttribute('data-cat') === category) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flashcards — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/flashcards.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item active" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<main class="main">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Flashcards 🧠</h1>
+      <p>Spaced repetition and active recall for lifelong retention</p>
+    </div>
+    <div class="topbar-right">
+      <div class="badge badge-blue" style="font-size:13px;padding:6px 16px;">
+        <span>🔥 47 cards due today</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="flashcard-layout">
+
+    <!-- LEFT: Deck Selector -->
+    <div class="deck-panel">
+      <div class="section-title">
+        <span class="dot"></span>
+        Select Deck
+      </div>
+
+      <div class="deck-list">
+        <div class="deck-item active" onclick="selectDeck('biology')">
+          <span class="deck-emoji">🌱</span>
+          <div class="deck-info">
+            <div class="deck-name">Biology — Photosynthesis</div>
+            <div class="deck-meta">5 cards · 5 due</div>
+          </div>
+          <span class="badge badge-green">Due</span>
+        </div>
+
+        <div class="deck-item" onclick="selectDeck('physics')">
+          <span class="deck-emoji">⚡</span>
+          <div class="deck-info">
+            <div class="deck-name">Physics — Newton's Laws</div>
+            <div class="deck-meta">5 cards · 5 due</div>
+          </div>
+          <span class="badge badge-cyan">Due</span>
+        </div>
+
+        <div class="deck-item" onclick="selectDeck('maths')">
+          <span class="deck-emoji">📐</span>
+          <div class="deck-info">
+            <div class="deck-name">Maths — Integration Rules</div>
+            <div class="deck-meta">4 cards · 4 due</div>
+          </div>
+          <span class="badge badge-blue">Due</span>
+        </div>
+
+        <div class="deck-item" onclick="selectDeck('chemistry')">
+          <span class="deck-emoji">🧪</span>
+          <div class="deck-info">
+            <div class="deck-name">Chemistry — Organic Chemistry</div>
+            <div class="deck-meta">5 cards · 5 due</div>
+          </div>
+          <span class="badge badge-yellow">Due</span>
+        </div>
+
+        <div class="deck-item" onclick="selectDeck('history')">
+          <span class="deck-emoji">🏛️</span>
+          <div class="deck-info">
+            <div class="deck-name">History — World War II</div>
+            <div class="deck-meta">4 cards · 4 due</div>
+          </div>
+          <span class="badge badge-purple">Due</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Study Area -->
+    <div class="study-area">
+
+      <!-- Active Study View -->
+      <div id="activeStudyContainer">
+        <!-- Header -->
+        <div class="study-header">
+          <div>
+            <div class="study-title" id="deckHeaderTitle">Biology — Photosynthesis</div>
+            <div class="text-xs text-muted" id="deckHeaderSub">Card 1 of 5</div>
+          </div>
+          <div class="study-progress-wrap">
+            <div class="progress-bar" style="flex:1;">
+              <div class="progress-fill" id="cardProgressBar" style="width: 20%;"></div>
+            </div>
+            <span class="text-xs font-weight-700" id="cardProgressPct">20%</span>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="finishSessionEarly()">End Session</button>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="card-perspective-container mt-24">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <!-- Front Face -->
+            <div class="card-face card-front">
+              <span class="card-hint-badge">Question</span>
+              <div class="card-question-text" id="cardFrontText">
+                What is the main pigment used in photosynthesis?
+              </div>
+              <div class="card-click-hint">
+                <span>🔄 Click card or press Space to reveal answer</span>
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="card-face card-back">
+              <span class="card-hint-badge">Answer &amp; Explanation</span>
+              <div class="card-answer-text" id="cardBackText">
+                Chlorophyll
+              </div>
+              <div class="card-explanation" id="cardExplanationText">
+                The green pigment found inside chloroplast thylakoid membranes that absorbs light energy (primarily blue and red wavelengths) to drive the light reactions.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Flip Button -->
+        <div class="flex-row" style="justify-content:center;margin-top:16px;">
+          <button class="btn btn-secondary btn-sm" onclick="flipCard()">
+            🔄 Flip Card (Space)
+          </button>
+        </div>
+
+        <!-- Rating Buttons (revealed on flip) -->
+        <div class="rating-bar" id="ratingBar">
+          <button class="rating-btn again" onclick="rateCard('again')">
+            <span>🔴 Again</span>
+            <span class="sub-text">&lt; 1 min</span>
+          </button>
+          <button class="rating-btn hard" onclick="rateCard('hard')">
+            <span>🟠 Hard</span>
+            <span class="sub-text">1 day</span>
+          </button>
+          <button class="rating-btn good" onclick="rateCard('good')">
+            <span>🟢 Good</span>
+            <span class="sub-text">3 days</span>
+          </button>
+          <button class="rating-btn easy" onclick="rateCard('easy')">
+            <span>💙 Easy</span>
+            <span class="sub-text">7 days</span>
+          </button>
+        </div>
+      </div><!-- /activeStudyContainer -->
+
+      <!-- Session Complete View (Hidden Initially) -->
+      <div class="session-complete-card hidden" id="sessionCompleteContainer">
+        <div style="font-size:48px;margin-bottom:12px;">🎉</div>
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">Session Complete!</h2>
+        <p class="text-sm text-muted">You have reviewed all cards in this deck.</p>
+
+        <div class="session-stat-pills">
+          <div class="session-stat-pill">
+            <span class="session-stat-val" id="statReviewedCount">5</span>
+            <span class="session-stat-lbl">Cards Studied</span>
+          </div>
+          <div class="session-stat-pill">
+            <span class="session-stat-val" style="color:var(--success);" id="statGoodCount">4</span>
+            <span class="session-stat-lbl">Good / Easy</span>
+          </div>
+          <div class="session-stat-pill">
+            <span class="session-stat-val" style="color:var(--danger);" id="statAgainCount">1</span>
+            <span class="session-stat-lbl">Again / Hard</span>
+          </div>
+        </div>
+
+        <div class="flex-row" style="justify-content:center;gap:12px;">
+          <button class="btn btn-secondary" onclick="restartDeck()">🔄 Study Again</button>
+          <button class="btn btn-primary" onclick="openAIQuizFor('Biology')">✏️ Test with AI Quiz</button>
+        </div>
+      </div>
+
+    </div><!-- /study-area -->
+
+  </div><!-- /flashcard-layout -->
+
+</main>
+
+<script src="js/shared.js"></script>
+<script>
+  const DECKS = {
+    biology: {
+      name: 'Biology — Photosynthesis',
+      cards: [
+        {
+          q: 'What is the main pigment used in photosynthesis?',
+          a: 'Chlorophyll',
+          exp: 'The green pigment found inside chloroplast thylakoid membranes that absorbs light energy (primarily blue and red wavelengths) to drive the light reactions.'
+        },
+        {
+          q: 'What is the overall chemical equation for photosynthesis?',
+          a: '6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂',
+          exp: 'Carbon dioxide and water, powered by sunlight, yield glucose and oxygen as a byproduct.'
+        },
+        {
+          q: 'Where do the light-dependent reactions occur?',
+          a: 'Thylakoid membranes',
+          exp: 'Within the chloroplast thylakoids, where photosystems I and II produce ATP and NADPH while photolysis splits water.'
+        },
+        {
+          q: 'What is the primary product of the Calvin cycle (dark reactions)?',
+          a: 'G3P (Glyceraldehyde-3-phosphate)',
+          exp: 'Occurring in the stroma, G3P molecules are exported to synthesize glucose and other carbohydrates.'
+        },
+        {
+          q: 'What role do stomata play in plant gas exchange?',
+          a: 'Regulate CO₂ uptake and O₂/water vapor release',
+          exp: 'Guard cells swell or shrink to open or close the stoma aperture according to light and moisture conditions.'
+        }
+      ]
+    },
+    physics: {
+      name: "Physics — Newton's Laws",
+      cards: [
+        {
+          q: "State Newton's First Law of Motion.",
+          a: 'Law of Inertia',
+          exp: 'An object remains at rest or in uniform straight-line motion unless acted upon by a net external force.'
+        },
+        {
+          q: "What is Newton's Second Law mathematical formula?",
+          a: 'F_net = m · a',
+          exp: 'Net force equals mass times acceleration. Acceleration is directly proportional to net force and inversely proportional to mass.'
+        },
+        {
+          q: "What is Newton's Third Law statement?",
+          a: 'Action and reaction are equal and opposite',
+          exp: 'When object A exerts a force on object B, object B simultaneously exerts an equal magnitude force in the opposite direction on object A.'
+        },
+        {
+          q: 'What is the SI unit of momentum?',
+          a: 'kg·m/s (kilogram meter per second)',
+          exp: 'Momentum p = m · v, representing the quantity of motion an object possesses.'
+        },
+        {
+          q: 'What is terminal velocity?',
+          a: 'Constant speed when air resistance equals gravitational force',
+          exp: 'Net force becomes zero, resulting in zero acceleration and a steady descent velocity.'
+        }
+      ]
+    },
+    maths: {
+      name: 'Maths — Integration Rules',
+      cards: [
+        {
+          q: 'What is the integral of x^n dx (for n ≠ -1)?',
+          a: '(x^(n+1)) / (n+1) + C',
+          exp: 'The power rule of integration is the inverse of the power rule for derivatives.'
+        },
+        {
+          q: 'What is the formula for integration by parts?',
+          a: '∫ u dv = u·v - ∫ v du',
+          exp: 'Derived from the product rule of differentiation, used when integrand is a product of two functions.'
+        },
+        {
+          q: 'What is ∫ (1/x) dx?',
+          a: 'ln|x| + C',
+          exp: 'The natural logarithm integral handles the singular power rule case where n = -1.'
+        },
+        {
+          q: 'What is the integral of e^(kx) dx?',
+          a: '(1/k) · e^(kx) + C',
+          exp: 'Exponential integration retains e^(kx) divided by the chain coefficient k.'
+        }
+      ]
+    },
+    chemistry: {
+      name: 'Chemistry — Organic Chemistry',
+      cards: [
+        {
+          q: 'What is an electrophile in organic reactions?',
+          a: 'An electron-pair acceptor (electron-loving species)',
+          exp: 'Usually positively charged or possessing a partial positive charge with an empty orbital.'
+        },
+        {
+          q: 'What does Markovnikov’s rule state for alkene additions?',
+          a: 'Hydrogen adds to the carbon with more hydrogen atoms already attached',
+          exp: '"The rich get richer", forming the more stable carbocation intermediate.'
+        },
+        {
+          q: 'What functional group is formed by the oxidation of a primary alcohol?',
+          a: 'Aldehyde, then Carboxylic Acid',
+          exp: 'Mild oxidation yields an aldehyde; full oxidation with strong agents (e.g. KMnO₄) yields a carboxylic acid.'
+        },
+        {
+          q: 'What is an SN2 reaction mechanism?',
+          a: 'Bimolecular nucleophilic substitution (one-step, backside attack)',
+          exp: 'Rate depends on both substrate and nucleophile, resulting in stereochemical inversion.'
+        },
+        {
+          q: 'What is resonance stabilization in aromatic rings?',
+          a: 'Delocalization of pi electrons over the ring',
+          exp: 'Benzene’s conjugated pi system lowers energy and confers unique aromatic stability.'
+        }
+      ]
+    },
+    history: {
+      name: 'History — World War II',
+      cards: [
+        {
+          q: 'What event triggered the outbreak of World War II in Europe?',
+          a: 'German invasion of Poland on September 1, 1939',
+          exp: 'Britain and France declared war on Germany two days later in response.'
+        },
+        {
+          q: 'What was Operation Barbarossa (1941)?',
+          a: 'The Axis invasion of the Soviet Union',
+          exp: 'The largest land invasion in history, breaking the German-Soviet Non-Aggression Pact.'
+        },
+        {
+          q: 'What was the date of D-Day (Normandy Landings)?',
+          a: 'June 6, 1944 (Operation Overlord)',
+          exp: 'Allied forces established a foothold in Western Europe to liberate France.'
+        },
+        {
+          q: 'When did World War II officially end?',
+          a: 'September 2, 1945',
+          exp: 'Formal surrender of Japan aboard the USS Missouri in Tokyo Bay.'
+        }
+      ]
+    }
+  };
+
+  let currentDeckKey = 'biology';
+  let currentCardIdx = 0;
+  let isFlipped = false;
+  let ratingCounts = { again: 0, hard: 0, good: 0, easy: 0 };
+
+  function selectDeck(key) {
+    currentDeckKey = key;
+    currentCardIdx = 0;
+    isFlipped = false;
+    ratingCounts = { again: 0, hard: 0, good: 0, easy: 0 };
+
+    document.querySelectorAll('.deck-item').forEach(item => item.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+
+    document.getElementById('activeStudyContainer').classList.remove('hidden');
+    document.getElementById('sessionCompleteContainer').classList.add('hidden');
+
+    loadCard();
+  }
+
+  function loadCard() {
+    const deck = DECKS[currentDeckKey];
+    const card = deck.cards[currentCardIdx];
+    const total = deck.cards.length;
+
+    document.getElementById('deckHeaderTitle').textContent = deck.name;
+    document.getElementById('deckHeaderSub').textContent = `Card ${currentCardIdx + 1} of ${total}`;
+
+    const pct = Math.round(((currentCardIdx + 1) / total) * 100);
+    document.getElementById('cardProgressBar').style.width = pct + '%';
+    document.getElementById('cardProgressPct').textContent = pct + '%';
+
+    document.getElementById('cardFrontText').textContent = card.q;
+    document.getElementById('cardBackText').textContent = card.a;
+    document.getElementById('cardExplanationText').textContent = card.exp;
+
+    // Reset flip
+    const cardEl = document.getElementById('flashcard');
+    cardEl.classList.remove('flipped');
+    isFlipped = false;
+    document.getElementById('ratingBar').classList.remove('visible');
+  }
+
+  function flipCard() {
+    const cardEl = document.getElementById('flashcard');
+    isFlipped = !isFlipped;
+    cardEl.classList.toggle('flipped', isFlipped);
+
+    const ratingBar = document.getElementById('ratingBar');
+    if (isFlipped) {
+      ratingBar.classList.add('visible');
+    } else {
+      ratingBar.classList.remove('visible');
+    }
+  }
+
+  function rateCard(rating) {
+    ratingCounts[rating]++;
+    const deck = DECKS[currentDeckKey];
+
+    if (currentCardIdx + 1 < deck.cards.length) {
+      currentCardIdx++;
+      loadCard();
+    } else {
+      showSessionComplete();
+    }
+  }
+
+  function showSessionComplete() {
+    document.getElementById('activeStudyContainer').classList.add('hidden');
+    document.getElementById('sessionCompleteContainer').classList.remove('hidden');
+
+    const total = DECKS[currentDeckKey].cards.length;
+    document.getElementById('statReviewedCount').textContent = total;
+    document.getElementById('statGoodCount').textContent = ratingCounts.good + ratingCounts.easy;
+    document.getElementById('statAgainCount').textContent = ratingCounts.again + ratingCounts.hard;
+  }
+
+  function finishSessionEarly() {
+    showSessionComplete();
+  }
+
+  function restartDeck() {
+    currentCardIdx = 0;
+    ratingCounts = { again: 0, hard: 0, good: 0, easy: 0 };
+    document.getElementById('sessionCompleteContainer').classList.add('hidden');
+    document.getElementById('activeStudyContainer').classList.remove('hidden');
+    loadCard();
+  }
+
+  // Keyboard shortcut: space to flip
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && !e.target.matches('input, textarea')) {
+      e.preventDefault();
+      flipCard();
+    } else if (isFlipped) {
+      if (e.key === '1') rateCard('again');
+      if (e.key === '2') rateCard('hard');
+      if (e.key === '3') rateCard('good');
+      if (e.key === '4') rateCard('easy');
+    }
+  });
+
+  // Init
+  loadCard();
+</script>
+</body>
+</html>
+

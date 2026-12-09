@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quizzes — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/quizzes.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item active" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<main class="main">
+
+  <!-- ════ VIEW 1: QUIZ HUB ════ -->
+  <div class="quiz-hub-view" id="quizHubView">
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <h1>Quizzes ✏️</h1>
+        <p>Test your active recall with instant AI-powered quizzes</p>
+      </div>
+      <div class="topbar-right">
+        <div class="accuracy-badge">
+          <span>🎯</span>
+          <span>84% Avg Accuracy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📝</div>
+        <div class="stat-value">47</div>
+        <div class="stat-label">Total Quizzes Taken</div>
+        <div class="stat-change up">↑ +8 this month</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-value">10/10</div>
+        <div class="stat-label">Best Score</div>
+        <div class="stat-change up">Algorithms & CS</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-value">84%</div>
+        <div class="stat-label">Average Accuracy</div>
+        <div class="stat-change up">↑ +6% vs last week</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-value">8</div>
+        <div class="stat-label">Completed This Week</div>
+        <div class="stat-change up">Goal: 10</div>
+      </div>
+    </div>
+
+    <!-- Two Columns: Creator + Recent -->
+    <div class="quiz-columns">
+
+      <!-- LEFT: AI Quiz Generator -->
+      <div class="quiz-creator-card">
+        <div class="quiz-creator-header">
+          <h2><span>✨</span> AI Quiz Generator</h2>
+          <p>Generate bespoke questions tailored to any topic in seconds.</p>
+        </div>
+        <div class="quiz-creator-body">
+          <div class="form-group">
+            <label class="form-label">Topic or Concept</label>
+            <input class="form-input" id="quizTopicInput" type="text" placeholder="e.g. Photosynthesis, Newton's Laws, Calculus..." value="Photosynthesis" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-select" id="quizSubjectSelect">
+              <option value="Biology">🌱 Biology</option>
+              <option value="Physics">⚡ Physics</option>
+              <option value="Mathematics">📐 Mathematics</option>
+              <option value="Chemistry">🧪 Chemistry</option>
+              <option value="History">🏛️ History</option>
+              <option value="Computer Science">💻 Computer Science</option>
+              <option value="General">📚 General Knowledge</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <div class="toggle-btn-group" id="difficultyGroup">
+              <button class="toggle-btn" data-val="Easy" onclick="selectToggle(this, 'difficultyGroup')">Easy</button>
+              <button class="toggle-btn active" data-val="Medium" onclick="selectToggle(this, 'difficultyGroup')">Medium</button>
+              <button class="toggle-btn" data-val="Hard" onclick="selectToggle(this, 'difficultyGroup')">Hard</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Number of Questions</label>
+            <div class="toggle-btn-group" id="countGroup">
+              <button class="toggle-btn" data-val="3" onclick="selectToggle(this, 'countGroup')">3</button>
+              <button class="toggle-btn active" data-val="5" onclick="selectToggle(this, 'countGroup')">5</button>
+              <button class="toggle-btn" data-val="10" onclick="selectToggle(this, 'countGroup')">10</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Question Type</label>
+            <div class="toggle-btn-group" id="typeGroup">
+              <button class="toggle-btn active" data-val="multiple choice" onclick="selectToggle(this, 'typeGroup')">Multiple Choice</button>
+              <button class="toggle-btn" data-val="true/false" onclick="selectToggle(this, 'typeGroup')">True / False</button>
+              <button class="toggle-btn" data-val="short answer" onclick="selectToggle(this, 'typeGroup')">Short Answer</button>
+            </div>
+          </div>
+
+          <button class="btn-generate" id="startGenBtn" onclick="startAIQuiz()">
+            <span>✨ Generate &amp; Start Quiz</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Recent Quizzes -->
+      <div class="recent-quizzes-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="dot"></span>
+            Past Quizzes
+          </div>
+          <span class="text-sm text-muted">8 recent</span>
+        </div>
+
+        <div class="recent-list">
+          <!-- Quiz 1 -->
+          <div class="recent-quiz-item">
+            <div class="quiz-item-emoji">📐</div>
+            <div class="quiz-item-info">
+              <div class="quiz-item-topic">Integration by Parts</div>
+              <div class="quiz-item-meta">
+                <span class="badge badge-blue">Maths</span>
+                <span class="badge badge-yellow">Medium</span>
+                <span class="text-xs text-muted">Today</span>
+              </div>
+            </div>
+            <div class="quiz-item-right">
+              <span class="score-badge perfect">9/10</span>
+              <button class="btn btn-sm btn-secondary" onclick="retryQuiz('Integration by Parts', 'Maths')">Retry</button>
+            </div>
+          </div>
+
+          <!-- Quiz 2 -->
+          <div class="recent-quiz-item">
+            <div class="quiz-item-emoji">🌱</div>
+            <div class="quiz-item-info">
+              <div class="quiz-item-topic">Photosynthesis Process</div>
+              <div class="quiz-item-meta">
+                <span class="badge badge-green">Biology</span>
+                <span class="badge badge-green">Easy</span>
+                <span class="text-xs text-muted">Yesterday</span>
+              </div>
+            </div>
+            <div class="quiz-item-right">
+              <span class="score-badge good">7/10</span>
+              <button class="btn btn-sm btn-secondary" onclick="retryQuiz('Photosynthesis', 'Biology')">Retry</button>
+            </div>
+          </div>
+
+          <!-- Quiz 3 -->
+          <div class="recent-quiz-item">
+            <div class="quiz-item-emoji">⚡</div>
+            <div class="quiz-item-info">
+              <div class="quiz-item-topic">Newton's Third Law</div>
+              <div class="quiz-item-meta">
+                <span class="badge badge-cyan">Physics</span>
+                <span class="badge badge-red">Hard</span>
+                <span class="text-xs text-muted">2 days ago</span>
+              </div>
+            </div>
+            <div class="quiz-item-right">
+              <span class="score-badge okay">5/10</span>
+              <button class="btn btn-sm btn-secondary" onclick="retryQuiz('Newton\'s Laws', 'Physics')">Retry</button>
+            </div>
+          </div>
+
+          <!-- Quiz 4 -->
+          <div class="recent-quiz-item">
+            <div class="quiz-item-emoji">🏛️</div>
+            <div class="quiz-item-info">
+              <div class="quiz-item-topic">WWII Events &amp; Impact</div>
+              <div class="quiz-item-meta">
+                <span class="badge badge-yellow">History</span>
+                <span class="badge badge-yellow">Medium</span>
+                <span class="text-xs text-muted">3 days ago</span>
+              </div>
+            </div>
+            <div class="quiz-item-right">
+              <span class="score-badge good">8/10</span>
+              <button class="btn btn-sm btn-secondary" onclick="retryQuiz('WWII Events', 'History')">Retry</button>
+            </div>
+          </div>
+
+          <!-- Quiz 5 -->
+          <div class="recent-quiz-item">
+            <div class="quiz-item-emoji">💻</div>
+            <div class="quiz-item-info">
+              <div class="quiz-item-topic">Algorithms &amp; Data Structures</div>
+              <div class="quiz-item-meta">
+                <span class="badge badge-blue">CS</span>
+                <span class="badge badge-red">Hard</span>
+                <span class="text-xs text-muted">Nov 9</span>
+              </div>
+            </div>
+            <div class="quiz-item-right">
+              <span class="score-badge perfect">10/10</span>
+              <button class="btn btn-sm btn-secondary" onclick="retryQuiz('Algorithms', 'Computer Science')">Retry</button>
+            </div>
+          </div>
+
+          <!-- Quiz 6 -->
+          <div class="recent-quiz-item">
+            <div class="quiz-item-emoji">🧪</div>
+            <div class="quiz-item-info">
+              <div class="quiz-item-topic">Organic Reactions</div>
+              <div class="quiz-item-meta">
+                <span class="badge badge-purple">Chemistry</span>
+                <span class="badge badge-yellow">Medium</span>
+                <span class="text-xs text-muted">Nov 10</span>
+              </div>
+            </div>
+            <div class="quiz-item-right">
+              <span class="score-badge okay">6/10</span>
+              <button class="btn btn-sm btn-secondary" onclick="retryQuiz('Organic Reactions', 'Chemistry')">Retry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /quizHubView -->
+
+  <!-- ════ VIEW 2: ACTIVE QUIZ VIEW ════ -->
+  <div class="quiz-active-view hidden" id="quizActiveView">
+    <div class="quiz-active-header">
+      <div class="quiz-active-title">
+        <h2 id="activeQuizTitle">Photosynthesis Quiz</h2>
+        <div class="quiz-score-display">
+          <span>Current Score:</span>
+          <span class="quiz-score-num" id="liveScore">0</span>
+          <span class="text-muted" id="liveTotal">/ 5</span>
+        </div>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-label">
+          <span id="qProgressLabel">Question 1 of 5</span>
+          <span id="qProgressPct">20%</span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quizProgressBar" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary btn-sm" onclick="exitQuiz()">Exit Quiz</button>
+    </div>
+
+    <!-- Question Card -->
+    <div class="quiz-question-display">
+      <div class="question-num-label" id="questionNumLabel">Question 1 of 5</div>
+      <div class="question-text" id="questionText">Loading question...</div>
+
+      <!-- MCQ Options Grid -->
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <!-- Short Answer Box (shown for short answer type) -->
+      <div class="quiz-short-answer hidden" id="shortAnswerBox" style="margin-bottom:20px;">
+        <input class="form-input" id="shortAnswerInput" type="text" placeholder="Type your answer here..." style="font-size:16px;padding:12px 18px;" />
+        <button class="btn btn-primary mt-8" onclick="submitShortAnswer()">Submit Answer</button>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div class="quiz-feedback hidden" id="feedbackBox" style="margin-top:20px;padding:16px;border-radius:var(--radius-sm);text-align:left;">
+        <div class="flex-row" style="font-weight:700;font-size:15px;margin-bottom:6px;" id="feedbackTitle"></div>
+        <div style="font-size:13px;line-height:1.6;" id="feedbackText"></div>
+        <button class="btn btn-primary mt-16" id="nextQuestionBtn" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+  </div><!-- /quizActiveView -->
+
+  <!-- ════ VIEW 3: RESULTS VIEW ════ -->
+  <div class="quiz-results-view hidden" id="quizResultsView" style="max-width:760px;margin:0 auto;text-align:center;">
+    <div class="card" style="padding:40px;">
+      <div style="font-size:48px;margin-bottom:12px;" id="resultEmoji">🎉</div>
+      <h2 style="font-size:28px;font-weight:800;margin-bottom:6px;" id="resultHeadline">Quiz Complete!</h2>
+      <p class="text-muted text-sm mb-24" id="resultSubtitle">Great effort! Here is how you performed.</p>
+
+      <div style="font-size:54px;font-weight:900;color:var(--cyan);margin-bottom:8px;" id="finalScoreDisplay">4 / 5</div>
+      <div class="badge badge-green" style="font-size:14px;padding:6px 16px;margin-bottom:28px;" id="verdictBadge">Excellent (80%)</div>
+
+      <div style="text-align:left;margin-top:28px;border-top:1px solid var(--border-soft);padding-top:24px;">
+        <h3 style="font-size:16px;font-weight:700;margin-bottom:16px;">Answer Summary</h3>
+        <div id="resultsSummaryList" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+
+      <div class="flex-row" style="justify-content:center;gap:14px;margin-top:32px;">
+        <button class="btn btn-secondary" onclick="exitQuiz()">← Back to Hub</button>
+        <button class="btn btn-primary" onclick="restartQuiz()">🔄 Retake Quiz</button>
+      </div>
+    </div>
+  </div><!-- /quizResultsView -->
+
+</main>
+
+<script src="js/shared.js"></script>
+<script>
+  let activeQuestions = [];
+  let currentQIndex = 0;
+  let currentScore = 0;
+  let userAnswers = [];
+
+  function selectToggle(btn, groupId) {
+    document.querySelectorAll('#' + groupId + ' .toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function getSelectedVal(groupId) {
+    const el = document.querySelector('#' + groupId + ' .toggle-btn.active');
+    return el ? el.getAttribute('data-val') : '';
+  }
+
+  function retryQuiz(topic, subject) {
+    document.getElementById('quizTopicInput').value = topic;
+    document.getElementById('quizSubjectSelect').value = subject;
+    startAIQuiz();
+  }
+
+  async function startAIQuiz() {
+    const topic = document.getElementById('quizTopicInput').value.trim();
+    const subject = document.getElementById('quizSubjectSelect').value;
+    const diff = getSelectedVal('difficultyGroup');
+    const count = getSelectedVal('countGroup');
+    const type = getSelectedVal('typeGroup');
+    const btn = document.getElementById('startGenBtn');
+
+    if (!topic) {
+      showToast('Please enter a topic first.', 'error');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Generating questions...';
+
+    const prompt = `Generate exactly ${count} ${type} quiz questions about "${topic}" (${subject}) at ${diff} difficulty level.
+Return ONLY valid JSON (no markdown formatting, no code fences):
+{
+  "questions": [
+    {
+      "question": "Question text here?",
+      "options": ["A) option 1", "B) option 2", "C) option 3", "D) option 4"],
+      "answer": "A",
+      "explanation": "Brief explanation of why this answer is correct."
+    }
+  ]
+}
+For true/false, make options ["A) True", "B) False"] and answer "A" or "B".
+For short answer, options can be empty array [] and answer is the target word or short phrase.`;
+
+    try {
+      const raw = await callGroq([
+        { role: 'system', content: 'You are an educational quiz generator. Reply ONLY with valid JSON.' },
+        { role: 'user', content: prompt }
+      ], 0.6);
+
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) throw new Error('No JSON received');
+      const data = JSON.parse(jsonMatch[0]);
+
+      if (!data.questions || !data.questions.length) throw new Error('Invalid questions format');
+
+      activeQuestions = data.questions;
+      currentQIndex = 0;
+      currentScore = 0;
+      userAnswers = [];
+
+      document.getElementById('activeQuizTitle').textContent = topic + ' Quiz';
+      document.getElementById('quizHubView').classList.add('hidden');
+      document.getElementById('quizResultsView').classList.add('hidden');
+      document.getElementById('quizActiveView').classList.remove('hidden');
+
+      renderQuestion(0);
+    } catch (e) {
+      showToast('Failed to generate quiz: ' + e.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<span>✨ Generate &amp; Start Quiz</span>';
+    }
+  }
+
+  function renderQuestion(index) {
+    const q = activeQuestions[index];
+    const total = activeQuestions.length;
+
+    document.getElementById('liveScore').textContent = currentScore;
+    document.getElementById('liveTotal').textContent = '/ ' + total;
+    document.getElementById('qProgressLabel').textContent = `Question ${index + 1} of ${total}`;
+    const pct = Math.round(((index + 1) / total) * 100);
+    document.getElementById('qProgressPct').textContent = pct + '%';
+    document.getElementById('quizProgressBar').style.width = pct + '%';
+
+    document.getElementById('questionNumLabel').textContent = `Question ${index + 1} of ${total}`;
+    document.getElementById('questionText').textContent = q.question;
+
+    const optGrid = document.getElementById('optionsGrid');
+    const saBox = document.getElementById('shortAnswerBox');
+    const fbBox = document.getElementById('feedbackBox');
+
+    fbBox.classList.add('hidden');
+    optGrid.innerHTML = '';
+
+    if (q.options && q.options.length > 0) {
+      optGrid.classList.remove('hidden');
+      saBox.classList.add('hidden');
+
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        const letter = opt.substring(0, 1).toUpperCase();
+        btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${escapeHtml(opt)}</span>`;
+        btn.onclick = () => selectOption(letter, btn, q);
+        optGrid.appendChild(btn);
+      });
+    } else {
+      optGrid.classList.add('hidden');
+      saBox.classList.remove('hidden');
+      document.getElementById('shortAnswerInput').value = '';
+      document.getElementById('shortAnswerInput').focus();
+    }
+  }
+
+  function selectOption(chosenLetter, clickedBtn, q) {
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    const isCorrect = chosenLetter === q.answer.trim().substring(0, 1).toUpperCase();
+    if (isCorrect) {
+      clickedBtn.classList.add('correct');
+      currentScore++;
+      document.getElementById('liveScore').textContent = currentScore;
+    } else {
+      clickedBtn.classList.add('wrong');
+      buttons.forEach(b => {
+        if (b.innerText.trim().startsWith(q.answer.trim().substring(0, 1).toUpperCase())) {
+          b.classList.add('correct');
+        }
+      });
+    }
+
+    userAnswers.push({
+      question: q.question,
+      chosen: chosenLetter,
+      correct: q.answer,
+      isCorrect: isCorrect,
+      explanation: q.explanation || ''
+    });
+
+    showFeedback(isCorrect, q);
+  }
+
+  function submitShortAnswer() {
+    const input = document.getElementById('shortAnswerInput');
+    const val = input.value.trim().toLowerCase();
+    const q = activeQuestions[currentQIndex];
+    if (!val) return;
+
+    const isCorrect = val.includes(q.answer.toLowerCase()) || q.answer.toLowerCase().includes(val);
+    if (isCorrect) currentScore++;
+
+    userAnswers.push({
+      question: q.question,
+      chosen: val,
+      correct: q.answer,
+      isCorrect: isCorrect,
+      explanation: q.explanation || ''
+    });
+
+    showFeedback(isCorrect, q);
+  }
+
+  function showFeedback(isCorrect, q) {
+    const fbBox = document.getElementById('feedbackBox');
+    const fbTitle = document.getElementById('feedbackTitle');
+    const fbText = document.getElementById('feedbackText');
+
+    fbBox.classList.remove('hidden');
+    if (isCorrect) {
+      fbBox.style.background = 'rgba(0,230,118,0.1)';
+      fbBox.style.border = '1px solid rgba(0,230,118,0.3)';
+      fbTitle.innerHTML = '<span style="color:var(--success);">✅ Correct!</span>';
+    } else {
+      fbBox.style.background = 'rgba(255,68,102,0.1)';
+      fbBox.style.border = '1px solid rgba(255,68,102,0.3)';
+      fbTitle.innerHTML = `<span style="color:var(--danger);">❌ Incorrect.</span> <span style="font-weight:400;font-size:13px;color:var(--text-secondary);margin-left:8px;">Correct answer was: ${escapeHtml(q.answer)}</span>`;
+    }
+
+    fbText.textContent = q.explanation || 'Active recall helps cement this in memory!';
+  }
+
+  function nextQuestion() {
+    currentQIndex++;
+    if (currentQIndex < activeQuestions.length) {
+      renderQuestion(currentQIndex);
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    document.getElementById('quizActiveView').classList.add('hidden');
+    document.getElementById('quizResultsView').classList.remove('hidden');
+
+    const total = activeQuestions.length;
+    const pct = Math.round((currentScore / total) * 100);
+
+    document.getElementById('finalScoreDisplay').textContent = `${currentScore} / ${total}`;
+
+    const verdict = document.getElementById('verdictBadge');
+    if (pct >= 80) {
+      verdict.className = 'badge badge-green';
+      verdict.textContent = `Excellent (${pct}%)`;
+      document.getElementById('resultEmoji').textContent = '🎉';
+    } else if (pct >= 60) {
+      verdict.className = 'badge badge-blue';
+      verdict.textContent = `Good Job (${pct}%)`;
+      document.getElementById('resultEmoji').textContent = '👍';
+    } else {
+      verdict.className = 'badge badge-red';
+      verdict.textContent = `Needs Work (${pct}%)`;
+      document.getElementById('resultEmoji').textContent = '💪';
+    }
+
+    const summaryList = document.getElementById('resultsSummaryList');
+    summaryList.innerHTML = '';
+    userAnswers.forEach((ans, idx) => {
+      const item = document.createElement('div');
+      item.style.padding = '12px 16px';
+      item.style.borderRadius = '8px';
+      item.style.background = 'var(--bg-card2)';
+      item.style.border = `1px solid ${ans.isCorrect ? 'rgba(0,230,118,0.2)' : 'rgba(255,68,102,0.2)'}`;
+      item.innerHTML = `
+        <div style="font-size:13px;font-weight:600;margin-bottom:4px;">
+          ${ans.isCorrect ? '✅' : '❌'} Q${idx + 1}: ${escapeHtml(ans.question)}
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);">
+          Your answer: <span style="color:${ans.isCorrect ? 'var(--success)' : 'var(--danger)'};">${escapeHtml(ans.chosen)}</span> · Correct: ${escapeHtml(ans.correct)}
+        </div>
+      `;
+      summaryList.appendChild(item);
+    });
+  }
+
+  function exitQuiz() {
+    document.getElementById('quizActiveView').classList.add('hidden');
+    document.getElementById('quizResultsView').classList.add('hidden');
+    document.getElementById('quizHubView').classList.remove('hidden');
+  }
+
+  function restartQuiz() {
+    currentQIndex = 0;
+    currentScore = 0;
+    userAnswers = [];
+    document.getElementById('quizResultsView').classList.add('hidden');
+    document.getElementById('quizActiveView').classList.remove('hidden');
+    renderQuestion(0);
+  }
+</script>
+</body>
+</html>
+

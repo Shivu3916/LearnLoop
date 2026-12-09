@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preferences — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item active" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN CONTENT ══════════════════════ -->
+<main class="main">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Preferences ⚙️</h1>
+      <p>Configure study goals, AI integrations, notifications, and appearance</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" onclick="saveActiveSettings()">
+        💾 Save Changes
+      </button>
+    </div>
+  </div>
+
+  <div class="settings-layout">
+
+    <!-- LEFT CATEGORY NAV -->
+    <div class="settings-nav">
+      <button class="settings-nav-item active" onclick="showPanel('profile', this)">
+        <span class="settings-nav-icon">👤</span> Profile
+      </button>
+      <button class="settings-nav-item" onclick="showPanel('goals', this)">
+        <span class="settings-nav-icon">🎯</span> Study Goals
+      </button>
+      <button class="settings-nav-item" onclick="showPanel('notifications', this)">
+        <span class="settings-nav-icon">🔔</span> Notifications
+      </button>
+      <button class="settings-nav-item" onclick="showPanel('appearance', this)">
+        <span class="settings-nav-icon">🎨</span> Appearance
+      </button>
+      <button class="settings-nav-item" onclick="showPanel('api', this)">
+        <span class="settings-nav-icon">🔑</span> API Settings
+      </button>
+      <button class="settings-nav-item" onclick="showPanel('privacy', this)">
+        <span class="settings-nav-icon">🔒</span> Privacy
+      </button>
+      <button class="settings-nav-item" onclick="showPanel('about', this)">
+        <span class="settings-nav-icon">ℹ️</span> About
+      </button>
+    </div>
+
+    <!-- RIGHT CONTENT PANELS -->
+    <div>
+
+      <!-- 1. PROFILE PANEL -->
+      <div class="settings-panel active" id="panel-profile">
+        <div class="panel-header">
+          <h2 class="panel-title">Personal Profile</h2>
+          <p class="panel-desc">Manage your public study identity and educational context.</p>
+        </div>
+
+        <div class="avatar-preview-row">
+          <div class="profile-avatar-medium">S</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Profile Photo</div>
+            <button class="btn btn-secondary btn-sm" onclick="showToast('Avatar upload simulated!', 'info')">
+              📷 Upload Image
+            </button>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" id="profileNameInput" type="text" value="Student" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" id="profileEmailInput" type="email" value="student@learnloop.app" />
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label">Academic Level</label>
+            <select class="form-select">
+              <option value="highschool">High School</option>
+              <option value="undergrad" selected>Undergraduate Student</option>
+              <option value="postgrad">Postgraduate / Master's</option>
+              <option value="self">Lifelong / Self Learner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">School / University</label>
+            <input class="form-input" type="text" placeholder="e.g. Oxford, Stanford, MIT..." value="State University" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Study Bio &amp; Focus</label>
+          <textarea class="form-textarea" placeholder="Tell us about your learning objectives...">Preparing for semester finals with active recall and spaced revision.</textarea>
+        </div>
+
+        <button class="btn btn-primary mt-8" onclick="showToast('Profile saved successfully!', 'success')">Save Profile</button>
+      </div>
+
+      <!-- 2. STUDY GOALS PANEL -->
+      <div class="settings-panel" id="panel-goals">
+        <div class="panel-header">
+          <h2 class="panel-title">Active Recall &amp; Study Goals</h2>
+          <p class="panel-desc">Tailor daily targets, preferred revision rhythms, and spacing algorithms.</p>
+        </div>
+
+        <div class="two-col" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label">Daily Study Time Goal</label>
+            <select class="form-select">
+              <option value="30">30 minutes / day</option>
+              <option value="60">1 hour / day</option>
+              <option value="120" selected>2 hours / day (Recommended)</option>
+              <option value="180">3 hours / day</option>
+              <option value="240">4+ hours / day</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Daily Card Target</label>
+            <input class="form-input" type="number" value="20" min="5" max="200" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Active Revision Days</label>
+          <div class="day-checkbox-group">
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Mon</button>
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Tue</button>
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Wed</button>
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Thu</button>
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Fri</button>
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Sat</button>
+            <button class="day-pill active" onclick="this.classList.toggle('active')">Sun</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Spaced Repetition Algorithm</label>
+          <select class="form-select">
+            <option value="sm2" selected>SuperMemo SM-2 (Balanced recall interval)</option>
+            <option value="aggressive">Aggressive (Rapid tests, high retention)</option>
+            <option value="relaxed">Relaxed (Longer review intervals)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary mt-8" onclick="showToast('Study goals updated!', 'success')">Save Goals</button>
+      </div>
+
+      <!-- 3. NOTIFICATIONS PANEL -->
+      <div class="settings-panel" id="panel-notifications">
+        <div class="panel-header">
+          <h2 class="panel-title">Notifications &amp; Reminders</h2>
+          <p class="panel-desc">Keep your streak safe and never miss spaced repetition intervals.</p>
+        </div>
+
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Daily Morning Study Reminder</div>
+            <div class="toggle-sub">Send reminder at 8:00 AM to review due cards</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Streak Protection Alerts</div>
+            <div class="toggle-sub">Alert if today's cards haven't been reviewed by 8:00 PM</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Achievement Unlocked Popups</div>
+            <div class="toggle-sub">Celebratory banner when badges are earned</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Weekly Progress Digest</div>
+            <div class="toggle-sub">Summary of cards reviewed, hours, and retention score</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary mt-16" onclick="showToast('Notification preferences saved!', 'success')">Save Preferences</button>
+      </div>
+
+      <!-- 4. APPEARANCE PANEL -->
+      <div class="settings-panel" id="panel-appearance">
+        <div class="panel-header">
+          <h2 class="panel-title">Appearance &amp; Theme</h2>
+          <p class="panel-desc">Customize interface accents, visual density, and glow effects.</p>
+        </div>
+
+        <div class="form-label">Theme Palette</div>
+        <div class="theme-selector-grid">
+          <div class="theme-card active" onclick="selectTheme(this, 'dark-blue')">
+            <div class="theme-swatch dark-blue"></div>
+            <div class="theme-card-name">Black &amp; Blue (Default)</div>
+            <span class="text-xs text-muted">Deep navy with neon cyan &amp; blue glow</span>
+          </div>
+
+          <div class="theme-card" onclick="selectTheme(this, 'pure-dark')">
+            <div class="theme-swatch pure-dark"></div>
+            <div class="theme-card-name">OLED Pure Black</div>
+            <span class="text-xs text-muted">True black for OLED battery efficiency</span>
+          </div>
+
+          <div class="theme-card" onclick="selectTheme(this, 'midnight-purple')">
+            <div class="theme-swatch midnight-purple"></div>
+            <div class="theme-card-name">Midnight Purple</div>
+            <span class="text-xs text-muted">Vibrant electric violet &amp; dark indigo</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label">Font Size</label>
+            <select class="form-select">
+              <option value="sm">Compact (13px base)</option>
+              <option value="md" selected>Standard (14px base)</option>
+              <option value="lg">Comfortable (16px base)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Card Border Effect</label>
+            <select class="form-select">
+              <option value="neon" selected>Neon Glow &amp; Subtle Border</option>
+              <option value="minimal">Minimalist (Flat Dark)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary mt-8" onclick="showToast('Theme updated!', 'success')">Apply Theme</button>
+      </div>
+
+      <!-- 5. API SETTINGS PANEL -->
+      <div class="settings-panel" id="panel-api">
+        <div class="panel-header">
+          <h2 class="panel-title">Groq AI Engine Configuration</h2>
+          <p class="panel-desc">Configure your Groq API key, models, and AI quiz parameters.</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Active Groq API Key</label>
+          <div class="api-key-row">
+            <input class="form-input api-key-input" id="groqKeyDisplay" type="password" placeholder="Using .env via server.py (or paste key to override locally)" />
+            <button class="btn btn-secondary" onclick="toggleKeyVisibility()">👁 Reveal</button>
+          </div>
+          <span class="text-xs text-muted mt-4">When running <code>python server.py</code>, the key in <code>.env</code> is used automatically.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Primary LLM Model</label>
+          <select class="form-select" id="modelSelect">
+            <option value="qwen/qwen3.8-27b" selected>Qwen 3.8 27B (Verified Active on this Key)</option>
+            <option value="openai/gpt-oss-120b">OpenAI GPT-OSS 120B (Verified Active)</option>
+            <option value="openai/gpt-oss-20b">OpenAI GPT-OSS 20B (Verified Active)</option>
+          </select>
+        </div>
+
+        <div class="two-col">
+          <div class="form-group">
+            <label class="form-label">AI Response Style</label>
+            <select class="form-select">
+              <option value="concise" selected>Concise &amp; Direct (Active Recall)</option>
+              <option value="detailed">In-depth Explanations</option>
+              <option value="socratic">Socratic (Guides you to answer)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Max Token Length</label>
+            <select class="form-select">
+              <option value="1000">1,000 tokens (Fast drills)</option>
+              <option value="1800" selected>1,800 tokens (Standard)</option>
+              <option value="2500">2,500 tokens (Comprehensive)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex-row" style="gap:12px;margin-top:16px;">
+          <button class="btn btn-secondary" id="testApiBtn" onclick="testGroqConnection()">
+            ⚡ Test Connection
+          </button>
+          <button class="btn btn-primary" onclick="saveApiSettings()">
+            Save API Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- 6. PRIVACY PANEL -->
+      <div class="settings-panel" id="panel-privacy">
+        <div class="panel-header">
+          <h2 class="panel-title">Data &amp; Privacy</h2>
+          <p class="panel-desc">Control where your revision data, chat logs, and quiz records reside.</p>
+        </div>
+
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Store Quiz History in Browser</div>
+            <div class="toggle-sub">Retain past quiz scorecards locally on this machine</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-wrap">
+          <div>
+            <div class="toggle-label">Save AI Chat Messages</div>
+            <div class="toggle-sub">Maintain conversation history across panel toggles</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="flex-row" style="gap:12px;margin-top:24px;">
+          <button class="btn btn-secondary" onclick="exportData()">
+            📥 Export My Data (JSON)
+          </button>
+          <button class="btn btn-danger" onclick="clearDataPrompt()">
+            🗑️ Clear Local Study Data
+          </button>
+        </div>
+      </div>
+
+      <!-- 7. ABOUT PANEL -->
+      <div class="settings-panel" id="panel-about">
+        <div class="panel-header">
+          <h2 class="panel-title">About LearnLoop</h2>
+          <p class="panel-desc">Version information and software architecture.</p>
+        </div>
+
+        <div class="flex-row" style="gap:14px;margin-bottom:16px;">
+          <div class="logo-icon" style="width:48px;height:48px;font-size:24px;">🔁</div>
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--cyan);">LearnLoop</div>
+            <div class="text-xs text-muted">Version 1.2.0 · Stable Release</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-secondary" style="line-height:1.7;margin-bottom:20px;">
+          LearnLoop helps students remember what they study through active recall, spaced repetition, and fast AI-powered quiz question generation. Built with clean, framework-free HTML, CSS, JavaScript, and Groq ultra-low latency inference.
+        </p>
+
+        <div style="background:var(--bg-card2);padding:16px;border-radius:var(--radius-sm);border:1px solid var(--border-soft);font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:6px;">
+          <div><strong>Architecture:</strong> Zero-dependency standalone HTML/CSS/JS</div>
+          <div><strong>Inference Provider:</strong> Groq LPUs (OpenAI-compatible endpoints)</div>
+          <div><strong>Active Model Catalog:</strong> Qwen 3.8 27B / GPT-OSS 120B / GPT-OSS 20B</div>
+          <div><strong>Color Palette:</strong> Electric Blue &amp; Cyan on Deep Carbon/Navy</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /settings-layout -->
+
+</main>
+
+<script src="js/shared.js"></script>
+<script>
+  function showPanel(panelName, btn) {
+    document.querySelectorAll('.settings-nav-item').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + panelName).classList.add('active');
+  }
+
+  function toggleKeyVisibility() {
+    const input = document.getElementById('groqKeyDisplay');
+    if (input.type === 'password') {
+      input.type = 'text';
+    } else {
+      input.type = 'password';
+    }
+  }
+
+  function saveApiSettings() {
+    const val = document.getElementById('groqKeyDisplay').value.trim();
+    if (val) {
+      localStorage.setItem('GROQ_API_KEY', val);
+    } else {
+      localStorage.removeItem('GROQ_API_KEY');
+    }
+    showToast('API configuration saved!', 'success');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('GROQ_API_KEY') || '';
+    if (saved) document.getElementById('groqKeyDisplay').value = saved;
+  });
+
+  async function testGroqConnection() {
+    const btn = document.getElementById('testApiBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Testing Groq...';
+
+    try {
+      const res = await callGroq([
+        { role: 'user', content: 'Reply with the single word "CONNECTED"' }
+      ], 0.2, 50);
+
+      showToast(`Groq Connected! Response: ${res}`, 'success', 4000);
+    } catch (e) {
+      showToast('Connection failed: ' + e.message, 'error', 4000);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '⚡ Test Connection';
+    }
+  }
+
+  function selectTheme(card, theme) {
+    document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    showToast(`Selected ${theme} theme!`, 'info');
+  }
+
+  function saveActiveSettings() {
+    showToast('All preferences saved successfully!', 'success');
+  }
+
+  function exportData() {
+    const data = {
+      user: 'Student',
+      streak: 7,
+      xp: 2840,
+      accuracy: '84%',
+      exportDate: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'learnloop-study-data.json';
+    a.click();
+    showToast('Study data exported as JSON!', 'success');
+  }
+
+  function clearDataPrompt() {
+    if (confirm('Are you sure you want to clear your local study history? This cannot be undone.')) {
+      showToast('Local history reset.', 'warning');
+    }
+  }
+</script>
+</body>
+</html>
+

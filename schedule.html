@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/schedule.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Schedule 📅</h1>
+      <p>Plan your study sessions and spaced repetition</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-secondary btn-sm" id="btn-today">Today</button>
+      <button class="btn btn-primary btn-sm" id="btn-add-session">+ Add Session</button>
+    </div>
+  </div>
+
+  <!-- STATS ROW -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">📆</div>
+      <div class="stat-value">12</div>
+      <div class="stat-label">Sessions This Week</div>
+      <div class="stat-change up">↑ 3 from last week</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-value">28h</div>
+      <div class="stat-label">Study Hours Planned</div>
+      <div class="stat-change up">↑ On track</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-icon">🔁</div>
+      <div class="stat-value">47</div>
+      <div class="stat-label">Due for Review</div>
+      <div class="stat-change down">↑ 12 overdue</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-icon">✅</div>
+      <div class="stat-value">78%</div>
+      <div class="stat-label">Completion Rate</div>
+      <div class="stat-change up">↑ 5% this week</div>
+    </div>
+  </div>
+
+  <!-- CALENDAR + SIDE PANEL -->
+  <div class="schedule-layout">
+
+    <!-- LEFT: CALENDAR -->
+    <div class="card calendar-card">
+      <div class="section-header">
+        <div class="cal-nav">
+          <button class="btn-icon" id="btn-prev-month" title="Previous month">‹</button>
+          <h2 class="cal-month-title" id="cal-month-title">November 2026</h2>
+          <button class="btn-icon" id="btn-next-month" title="Next month">›</button>
+        </div>
+        <div class="cal-legend">
+          <span class="legend-item"><span class="legend-dot bio"></span>Bio</span>
+          <span class="legend-item"><span class="legend-dot maths"></span>Maths</span>
+          <span class="legend-item"><span class="legend-dot physics"></span>Physics</span>
+          <span class="legend-item"><span class="legend-dot chem"></span>Chem</span>
+          <span class="legend-item"><span class="legend-dot hist"></span>History</span>
+          <span class="legend-item"><span class="legend-dot cs"></span>CS</span>
+        </div>
+      </div>
+
+      <!-- Day-of-week headers -->
+      <div class="calendar-grid cal-headers">
+        <div class="cal-dow">Mon</div>
+        <div class="cal-dow">Tue</div>
+        <div class="cal-dow">Wed</div>
+        <div class="cal-dow">Thu</div>
+        <div class="cal-dow">Fri</div>
+        <div class="cal-dow">Sat</div>
+        <div class="cal-dow">Sun</div>
+      </div>
+
+      <!-- Days injected by JS -->
+      <div class="calendar-grid" id="cal-grid"></div>
+    </div>
+
+    <!-- RIGHT: SIDE PANEL -->
+    <div class="side-panel">
+
+      <!-- Today's Schedule -->
+      <div class="card side-card">
+        <div class="section-header">
+          <div class="section-title"><span class="dot"></span> Today's Schedule</div>
+          <span class="text-muted text-xs" id="today-date-label">Nov 13, 2026</span>
+        </div>
+        <div class="today-sessions" id="today-sessions">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+
+      <!-- Upcoming Reviews -->
+      <div class="card side-card mt-16">
+        <div class="section-header">
+          <div class="section-title"><span class="dot"></span> Upcoming Reviews</div>
+          <span class="badge badge-orange">47 due</span>
+        </div>
+
+        <div class="review-row overdue">
+          <div class="review-urgency-label">
+            <span class="review-dot red"></span>
+            <span class="fw-600">Overdue</span>
+            <span class="review-count badge badge-red">3</span>
+          </div>
+          <div class="review-tags">
+            <span class="rev-tag red">Mitosis</span>
+            <span class="rev-tag red">Thermodynamics</span>
+            <span class="rev-tag red">World War I</span>
+          </div>
+        </div>
+
+        <div class="review-row today">
+          <div class="review-urgency-label">
+            <span class="review-dot yellow"></span>
+            <span class="fw-600">Due Today</span>
+            <span class="review-count badge badge-yellow">12</span>
+          </div>
+          <div class="review-tags">
+            <span class="rev-tag yellow">Cell Division</span>
+            <span class="rev-tag yellow">Derivatives</span>
+            <span class="rev-tag yellow">Optics</span>
+            <button class="link-btn text-xs" style="margin-left:4px">+9 more</button>
+          </div>
+        </div>
+
+        <div class="review-row tomorrow">
+          <div class="review-urgency-label">
+            <span class="review-dot green"></span>
+            <span class="fw-600">Due Tomorrow</span>
+            <span class="review-count badge badge-green">8</span>
+          </div>
+          <div class="review-tags text-muted text-xs">8 cards queued for tomorrow</div>
+        </div>
+
+        <div class="review-future">
+          <div class="future-row">
+            <span class="text-muted text-xs">Nov 15</span>
+            <span class="text-xs fw-600">14 cards</span>
+          </div>
+          <div class="future-row">
+            <span class="text-muted text-xs">Nov 16</span>
+            <span class="text-xs fw-600">6 cards</span>
+          </div>
+          <div class="future-row">
+            <span class="text-muted text-xs">Nov 18+</span>
+            <span class="text-xs fw-600">4 cards</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /side-panel -->
+  </div><!-- /schedule-layout -->
+
+</div><!-- /main -->
+
+<!-- ══════════════════════ ADD SESSION MODAL ══════════════════════ -->
+<div class="modal-overlay" id="add-session-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Add Study Session</div>
+      <button class="modal-close" id="modal-close-btn">✕</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Date</label>
+      <input type="date" class="form-input" id="session-date" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Subject</label>
+      <select class="form-select" id="session-subject">
+        <option value="">Select subject…</option>
+        <option value="Biology">🌱 Biology</option>
+        <option value="Mathematics">📐 Mathematics</option>
+        <option value="Physics">⚡ Physics</option>
+        <option value="Chemistry">🧪 Chemistry</option>
+        <option value="History">🏛️ History</option>
+        <option value="Computer Science">💻 Computer Science</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Topic</label>
+      <input type="text" class="form-input" id="session-topic" placeholder="e.g. Chapter 3 – Photosynthesis" />
+    </div>
+
+    <div class="modal-two-col">
+      <div class="form-group">
+        <label class="form-label">Start Time</label>
+        <input type="time" class="form-input" id="session-time" value="09:00" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Duration</label>
+        <select class="form-select" id="session-duration">
+          <option value="30">30 minutes</option>
+          <option value="45" selected>45 minutes</option>
+          <option value="60">60 minutes</option>
+          <option value="90">90 minutes</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Notes <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+      <textarea class="form-textarea" id="session-notes" placeholder="Any extra notes about this session…"></textarea>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn">Add Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ TOAST ══════════════════════ -->
+<div id="toast-container"></div>
+
+<!-- ══════════════════════ AI FAB ══════════════════════ -->
+<button id="ai-fab" title="AI Study Assistant">✨</button>
+<div id="ai-panel">
+  <div class="ai-header">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-header-info">
+      <div class="ai-name">LearnLoop AI</div>
+      <div class="ai-status">Online</div>
+    </div>
+    <button class="ai-close" id="ai-close">✕</button>
+  </div>
+  <div class="ai-tabs">
+    <div class="ai-tab active" data-tab="chat">💬 Chat</div>
+    <div class="ai-tab" data-tab="quiz">🧠 Quiz</div>
+    <div class="ai-tab" data-tab="tips">💡 Tips</div>
+  </div>
+  <div class="ai-tab-content active" data-content="chat">
+    <div class="ai-messages" id="ai-messages">
+      <div class="msg bot">
+        <div class="msg-avatar">🤖</div>
+        <div>
+          <div class="msg-bubble">Hi! I can help you plan your study sessions and optimize your schedule. What would you like to work on?</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+    </div>
+    <div class="ai-input-row">
+      <textarea class="ai-input" id="ai-input" placeholder="Ask about your schedule…" rows="1"></textarea>
+      <button class="ai-send" id="ai-send">➤</button>
+    </div>
+  </div>
+  <div class="ai-tab-content" data-content="quiz">
+    <div class="quiz-panel">
+      <div class="empty-state">
+        <div class="empty-icon">🧠</div>
+        <div class="empty-title">Generate a Quiz</div>
+        <div class="empty-sub">Ask the AI to quiz you on any scheduled topic.</div>
+      </div>
+    </div>
+  </div>
+  <div class="ai-tab-content" data-content="tips">
+    <div class="quiz-panel">
+      <div class="empty-state">
+        <div class="empty-icon">💡</div>
+        <div class="empty-title">Study Tips</div>
+        <div class="empty-sub">AI-powered tips based on your current schedule.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/shared.js"></script>
+<script>
+/* ══════════════════════════════════════════════════
+   Schedule Page — Inline JS
+   ══════════════════════════════════════════════════ */
+
+// ── Subject colours ──────────────────────────────────
+const SUBJECT_COLORS = {
+  'Bio':       '#00e676',
+  'Biology':   '#00e676',
+  'Maths':     '#1a6eff',
+  'Math':      '#1a6eff',
+  'Physics':   '#ffd740',
+  'Chemistry': '#ff9800',
+  'Chem':      '#ff9800',
+  'History':   '#ce93d8',
+  'CS':        '#00d4ff',
+};
+
+function subjectColor(label) {
+  for (const key of Object.keys(SUBJECT_COLORS)) {
+    if (label.toLowerCase().includes(key.toLowerCase())) return SUBJECT_COLORS[key];
+  }
+  return '#4d8eff';
+}
+
+// ── Session data ─────────────────────────────────────
+const SESSION_DATA = {
+  '2026-11-13': [
+    { time: '9:00 AM',  label: 'Biology',   topic: 'Chapter 3 Photosynthesis', duration: 45, done: false },
+    { time: '11:00 AM', label: 'Maths',     topic: 'Integration',              duration: 30, done: true  },
+    { time: '2:00 PM',  label: 'Physics',   topic: "Newton's Laws",            duration: 45, done: false },
+    { time: '6:00 PM',  label: 'Chemistry', topic: 'Organic Chemistry Mock',   duration: 60, done: false },
+  ],
+  '2026-11-14': [
+    { time: '10:00 AM', label: 'Chemistry', topic: 'Acids & Bases',            duration: 45, done: false },
+    { time: '3:00 PM',  label: 'History',   topic: 'Industrial Revolution',    duration: 45, done: false },
+  ],
+  '2026-11-15': [
+    { time: '9:00 AM',  label: 'Maths',     topic: 'Differentiation',          duration: 60, done: false },
+    { time: '2:00 PM',  label: 'CS',        topic: 'Sorting Algorithms',       duration: 45, done: false },
+  ],
+  '2026-11-16': [
+    { time: '10:00 AM', label: 'Biology',   topic: 'Bio Review Session',       duration: 60, done: false },
+  ],
+  '2026-11-18': [
+    { time: '9:00 AM',  label: 'Physics',   topic: 'Electromagnetism',         duration: 45, done: false },
+    { time: '2:00 PM',  label: 'Maths',     topic: 'Statistics',               duration: 45, done: false },
+  ],
+  '2026-11-19': [
+    { time: '11:00 AM', label: 'Chemistry', topic: 'Organic Reactions',        duration: 60, done: false },
+    { time: '4:00 PM',  label: 'CS',        topic: 'Data Structures',          duration: 45, done: false },
+  ],
+  '2026-11-20': [
+    { time: '9:00 AM',  label: 'Biology',   topic: 'All Subjects Review',      duration: 90, done: false },
+    { time: '12:00 PM', label: 'Maths',     topic: 'All Subjects Review',      duration: 90, done: false },
+    { time: '3:00 PM',  label: 'Physics',   topic: 'All Subjects Review',      duration: 90, done: false },
+  ],
+  '2026-11-21': [
+    { time: '9:00 AM',  label: 'Biology',   topic: 'Biology Exam Prep',        duration: 90, done: false },
+  ],
+  '2026-11-22': [
+    { time: '2:00 PM',  label: 'Maths',     topic: 'Mock Test',                duration: 90, done: false },
+  ],
+};
+
+// ── State ─────────────────────────────────────────────
+let currentYear  = 2026;
+let currentMonth = 10; // 0-based: 10 = November
+const TODAY_STR  = '2026-11-13';
+
+// ── Calendar builder ──────────────────────────────────
+function dateKey(y, m, d) {
+  return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+}
+
+const MONTH_NAMES = ['January','February','March','April','May','June',
+                     'July','August','September','October','November','December'];
+
+function buildCalendar(year, month) {
+  document.getElementById('cal-month-title').textContent =
+    `${MONTH_NAMES[month]} ${year}`;
+
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+  // Convert to Mon-first: 0=Mon…6=Sun
+  const startOffset = (firstDay === 0) ? 6 : firstDay - 1;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  // Leading blanks
+  for (let i = 0; i < startOffset; i++) {
+    const blank = document.createElement('div');
+    blank.className = 'cal-day empty';
+    grid.appendChild(blank);
+  }
+
+  // Day cells
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = dateKey(year, month, d);
+    const sessions = SESSION_DATA[key] || [];
+    const isToday = key === TODAY_STR;
+
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' +
+      (sessions.length ? ' has-session' : '') +
+      (isToday ? ' today' : '');
+    cell.dataset.date = key;
+
+    // Day number
+    const num = document.createElement('span');
+    num.className = 'cal-day-num';
+    num.textContent = d;
+    cell.appendChild(num);
+
+    // Dots
+    if (sessions.length) {
+      const dotsWrap = document.createElement('div');
+      dotsWrap.className = 'dots-wrap';
+      const shown = sessions.slice(0, 3);
+      shown.forEach(s => {
+        const dot = document.createElement('span');
+        dot.className = 'session-dot';
+        dot.style.background = subjectColor(s.label);
+        dotsWrap.appendChild(dot);
+      });
+      if (sessions.length > 3) {
+        const more = document.createElement('span');
+        more.className = 'dot-more';
+        more.textContent = `+${sessions.length - 3}`;
+        dotsWrap.appendChild(more);
+      }
+      cell.appendChild(dotsWrap);
+    }
+
+    cell.addEventListener('click', () => showDayPanel(key));
+    grid.appendChild(cell);
+  }
+}
+
+// ── Day panel ─────────────────────────────────────────
+function formatDateLabel(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const names = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${names[m-1]} ${d}, ${y}`;
+}
+
+function showDayPanel(key) {
+  document.querySelectorAll('.cal-day').forEach(c => c.classList.remove('selected'));
+  const cell = document.querySelector(`.cal-day[data-date="${key}"]`);
+  if (cell) cell.classList.add('selected');
+
+  document.getElementById('today-date-label').textContent = formatDateLabel(key);
+  renderSessionList(key);
+}
+
+function renderSessionList(key) {
+  const sessions = SESSION_DATA[key] || [];
+  const container = document.getElementById('today-sessions');
+
+  if (!sessions.length) {
+    container.innerHTML = `
+      <div class="empty-state" style="padding:24px 12px">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">No sessions</div>
+        <div class="empty-sub">Click "+ Add Session" to schedule one.</div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = sessions.map(s => `
+    <div class="session-item" style="--stripe:${subjectColor(s.label)}">
+      <div class="session-time-slot">${s.time}</div>
+      <div class="session-info">
+        <div class="session-subject fw-600">${s.label}</div>
+        <div class="session-topic text-sm text-muted">${s.topic}</div>
+        <div class="session-meta text-xs text-muted">${s.duration} min</div>
+      </div>
+      <div class="session-actions">
+        ${s.done ? '<span class="badge badge-green">DONE</span>' : ''}
+        <button class="btn btn-primary btn-sm">Start</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Navigation ────────────────────────────────────────
+document.getElementById('btn-prev-month').addEventListener('click', () => {
+  currentMonth--;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  buildCalendar(currentYear, currentMonth);
+});
+document.getElementById('btn-next-month').addEventListener('click', () => {
+  currentMonth++;
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  buildCalendar(currentYear, currentMonth);
+});
+document.getElementById('btn-today').addEventListener('click', () => {
+  currentYear = 2026; currentMonth = 10;
+  buildCalendar(currentYear, currentMonth);
+  showDayPanel(TODAY_STR);
+});
+
+// ── Modal ─────────────────────────────────────────────
+const modal = document.getElementById('add-session-modal');
+function openModal() {
+  // Pre-fill today's date
+  document.getElementById('session-date').value = TODAY_STR;
+  modal.classList.add('open');
+}
+function closeModal() { modal.classList.remove('open'); }
+
+document.getElementById('btn-add-session').addEventListener('click', openModal);
+document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+document.getElementById('modal-save-btn').addEventListener('click', () => {
+  const date    = document.getElementById('session-date').value;
+  const subject = document.getElementById('session-subject').value;
+  const topic   = document.getElementById('session-topic').value.trim();
+  const time    = document.getElementById('session-time').value;
+  const dur     = document.getElementById('session-duration').value;
+
+  if (!date || !subject || !topic) {
+    showToast('Please fill in Date, Subject and Topic.', 'error');
+    return;
+  }
+
+  // Format time to AM/PM
+  const [hh, mm] = time.split(':').map(Number);
+  const ampm = hh >= 12 ? 'PM' : 'AM';
+  const h12  = hh % 12 || 12;
+  const tLabel = `${h12}:${String(mm).padStart(2,'0')} ${ampm}`;
+
+  if (!SESSION_DATA[date]) SESSION_DATA[date] = [];
+  SESSION_DATA[date].push({ time: tLabel, label: subject, topic, duration: parseInt(dur), done: false });
+  SESSION_DATA[date].sort((a, b) => a.time.localeCompare(b.time));
+
+  buildCalendar(currentYear, currentMonth);
+
+  // Show day if on current month view
+  const [y, m] = date.split('-').map(Number);
+  if (y === currentYear && m - 1 === currentMonth) showDayPanel(date);
+
+  closeModal();
+  showToast('Session added!', 'success');
+
+  // Clear form
+  document.getElementById('session-subject').value = '';
+  document.getElementById('session-topic').value   = '';
+});
+
+// ── Toast helper ──────────────────────────────────────
+function showToast(msg, type = 'info') {
+  const tc = document.getElementById('toast-container');
+  const t  = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  tc.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ── Init ──────────────────────────────────────────────
+buildCalendar(currentYear, currentMonth);
+showDayPanel(TODAY_STR);
+</script>
+</body>
+</html>

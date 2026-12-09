@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnLoop — Dashboard</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+<!-- ══════════════════════ SIDEBAR ══════════════════════ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html" href="index.html"><span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html" href="subjects.html"><span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html" href="flashcards.html"><span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html" href="quizzes.html"><span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html" href="analytics.html"><span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html" href="schedule.html"><span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html" href="settings.html"><span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<div class="main">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1>Welcome to LearnLoop 👋</h1>
+      <p>You're on a 10-day streak 🔥</p>
+    </div>
+    <div class="topbar-right">
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="Search subjects, cards…" />
+      </div>
+      <button class="btn-icon" title="Notifications">
+        🔔
+        <span class="notif-dot"></span>
+      </button>
+      <button class="btn-icon" title="Calendar">📅</button>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-value">10</div>
+      <div class="stat-label">Day Streak</div>
+      <div class="stat-change up">↑ Keep it going!</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-icon">✅</div>
+      <div class="stat-value">142</div>
+      <div class="stat-label">Cards Reviewed</div>
+      <div class="stat-change up">↑ +18 today</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-value">84%</div>
+      <div class="stat-label">Quiz Accuracy</div>
+      <div class="stat-change up">↑ +2% this week</div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-icon">⏱️</div>
+      <div class="stat-value">3.2h</div>
+      <div class="stat-label">Study Time Today</div>
+      <div class="stat-change up">↑ Goal: 4h</div>
+    </div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div class="two-col">
+
+    <!-- Today's Plan -->
+    <div class="card">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="dot"></span>
+          Today's Plan
+        </div>
+        <a class="link-btn" href="schedule.html">View All →</a>
+      </div>
+      <div class="plan-list">
+
+        <div class="plan-item done" onclick="toggleCheck(this)">
+          <button class="plan-check checked" aria-label="Mark done">✓</button>
+          <div class="plan-info">
+            <div class="plan-title">Review Chapter 3 — Photosynthesis</div>
+            <div class="plan-meta"><span class="badge badge-green">Biology</span> · 20 cards · 9AM</div>
+          </div>
+        </div>
+
+        <div class="plan-item done" onclick="toggleCheck(this)">
+          <button class="plan-check checked" aria-label="Mark done">✓</button>
+          <div class="plan-info">
+            <div class="plan-title">Integration Techniques Quiz</div>
+            <div class="plan-meta"><span class="badge badge-blue">Maths</span> · 10 questions · 11AM</div>
+          </div>
+        </div>
+
+        <div class="plan-item" onclick="toggleCheck(this)">
+          <button class="plan-check" aria-label="Mark done"></button>
+          <div class="plan-info">
+            <div class="plan-title">Newton's Laws Flashcards</div>
+            <div class="plan-meta"><span class="badge badge-cyan">Physics</span> · 15 cards · 2PM</div>
+          </div>
+        </div>
+
+        <div class="plan-item" onclick="toggleCheck(this)">
+          <button class="plan-check" aria-label="Mark done"></button>
+          <div class="plan-info">
+            <div class="plan-title">World War II Timeline</div>
+            <div class="plan-meta"><span class="badge badge-yellow">History</span> · 8 cards · 4PM</div>
+          </div>
+        </div>
+
+        <div class="plan-item" onclick="toggleCheck(this)">
+          <button class="plan-check" aria-label="Mark done"></button>
+          <div class="plan-info">
+            <div class="plan-title">Organic Chemistry Mock Test</div>
+            <div class="plan-meta"><span class="badge badge-purple">Chemistry</span> · 25 questions · 6PM</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="right-col-stack">
+
+      <!-- Activity Calendar -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="dot"></span>
+            Activity — November
+          </div>
+          <span class="text-sm text-muted">7-day streak 🔥</span>
+        </div>
+        <div class="streak-calendar" id="streak-calendar"></div>
+        <div class="streak-legend">
+          <span class="legend-label">Less</span>
+          <span class="legend-cell lv0"></span>
+          <span class="legend-cell lv1"></span>
+          <span class="legend-cell lv2"></span>
+          <span class="legend-cell lv3"></span>
+          <span class="legend-label">More</span>
+        </div>
+      </div>
+
+      <!-- Subject Progress Rings -->
+      <div class="card">
+        <div class="section-header">
+          <div class="section-title">
+            <span class="dot"></span>
+            Subject Progress
+          </div>
+        </div>
+        <div class="rings-grid">
+
+          <div class="ring-wrap">
+            <div class="ring-container">
+              <svg viewBox="0 0 60 60">
+                <circle class="ring-bg" cx="30" cy="30" r="24"/>
+                <circle class="ring-fill ring-green" cx="30" cy="30" r="24" style="stroke-dashoffset: calc(150.796px - 150.796px * 0.75)"/>
+              </svg>
+              <span class="ring-pct">75%</span>
+            </div>
+            <div class="ring-label">🌱 Biology</div>
+          </div>
+
+          <div class="ring-wrap">
+            <div class="ring-container">
+              <svg viewBox="0 0 60 60">
+                <circle class="ring-bg" cx="30" cy="30" r="24"/>
+                <circle class="ring-fill ring-cyan" cx="30" cy="30" r="24" style="stroke-dashoffset: calc(150.796px - 150.796px * 0.60)"/>
+              </svg>
+              <span class="ring-pct">60%</span>
+            </div>
+            <div class="ring-label">⚡ Physics</div>
+          </div>
+
+          <div class="ring-wrap">
+            <div class="ring-container">
+              <svg viewBox="0 0 60 60">
+                <circle class="ring-bg" cx="30" cy="30" r="24"/>
+                <circle class="ring-fill ring-blue" cx="30" cy="30" r="24" style="stroke-dashoffset: calc(150.796px - 150.796px * 0.85)"/>
+              </svg>
+              <span class="ring-pct">85%</span>
+            </div>
+            <div class="ring-label">📐 Maths</div>
+          </div>
+
+          <div class="ring-wrap">
+            <div class="ring-container">
+              <svg viewBox="0 0 60 60">
+                <circle class="ring-bg" cx="30" cy="30" r="24"/>
+                <circle class="ring-fill ring-orange" cx="30" cy="30" r="24" style="stroke-dashoffset: calc(150.796px - 150.796px * 0.40)"/>
+              </svg>
+              <span class="ring-pct">40%</span>
+            </div>
+            <div class="ring-label">🏛️ History</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /right-col-stack -->
+  </div><!-- /two-col -->
+
+  <!-- Subject Cards -->
+  <div class="section-header mb-16">
+    <div class="section-title">
+      <span class="dot"></span>
+      My Subjects
+    </div>
+    <a class="link-btn" href="subjects.html">View All →</a>
+  </div>
+  <div class="three-col">
+
+    <div class="subject-card" onclick="openAIQuizFor('Biology')">
+      <div class="subject-card-header">
+        <span class="subject-emoji">🌱</span>
+        <div>
+          <div class="subject-name">Biology</div>
+          <div class="subject-cards-count">48 cards</div>
+        </div>
+        <span class="subject-pct ml-auto">75%</span>
+      </div>
+      <div class="progress-bar mt-8">
+        <div class="progress-fill green" style="width:75%"></div>
+      </div>
+      <div class="subject-footer">
+        <span class="badge badge-green">Active</span>
+        <span class="text-xs text-muted">Last studied today</span>
+      </div>
+    </div>
+
+    <div class="subject-card" onclick="openAIQuizFor('Physics')">
+      <div class="subject-card-header">
+        <span class="subject-emoji">⚡</span>
+        <div>
+          <div class="subject-name">Physics</div>
+          <div class="subject-cards-count">36 cards</div>
+        </div>
+        <span class="subject-pct ml-auto">60%</span>
+      </div>
+      <div class="progress-bar mt-8">
+        <div class="progress-fill" style="width:60%"></div>
+      </div>
+      <div class="subject-footer">
+        <span class="badge badge-blue">In Progress</span>
+        <span class="text-xs text-muted">Last studied yesterday</span>
+      </div>
+    </div>
+
+    <div class="subject-card" onclick="openAIQuizFor('Mathematics')">
+      <div class="subject-card-header">
+        <span class="subject-emoji">📐</span>
+        <div>
+          <div class="subject-name">Mathematics</div>
+          <div class="subject-cards-count">60 cards</div>
+        </div>
+        <span class="subject-pct ml-auto">85%</span>
+      </div>
+      <div class="progress-bar mt-8">
+        <div class="progress-fill green" style="width:85%"></div>
+      </div>
+      <div class="subject-footer">
+        <span class="badge badge-green">Active</span>
+        <span class="text-xs text-muted">Last studied today</span>
+      </div>
+    </div>
+
+    <div class="subject-card" onclick="openAIQuizFor('Chemistry')">
+      <div class="subject-card-header">
+        <span class="subject-emoji">🧪</span>
+        <div>
+          <div class="subject-name">Chemistry</div>
+          <div class="subject-cards-count">42 cards</div>
+        </div>
+        <span class="subject-pct ml-auto">50%</span>
+      </div>
+      <div class="progress-bar mt-8">
+        <div class="progress-fill orange" style="width:50%"></div>
+      </div>
+      <div class="subject-footer">
+        <span class="badge badge-yellow">Needs Review</span>
+        <span class="text-xs text-muted">Last studied 2 days ago</span>
+      </div>
+    </div>
+
+    <div class="subject-card" onclick="openAIQuizFor('History')">
+      <div class="subject-card-header">
+        <span class="subject-emoji">🏛️</span>
+        <div>
+          <div class="subject-name">History</div>
+          <div class="subject-cards-count">28 cards</div>
+        </div>
+        <span class="subject-pct ml-auto">40%</span>
+      </div>
+      <div class="progress-bar mt-8">
+        <div class="progress-fill orange" style="width:40%"></div>
+      </div>
+      <div class="subject-footer">
+        <span class="badge badge-red">Overdue</span>
+        <span class="text-xs text-muted">Last studied 4 days ago</span>
+      </div>
+    </div>
+
+    <div class="subject-card" onclick="openAIQuizFor('Computer Science')">
+      <div class="subject-card-header">
+        <span class="subject-emoji">💻</span>
+        <div>
+          <div class="subject-name">Computer Science</div>
+          <div class="subject-cards-count">55 cards</div>
+        </div>
+        <span class="subject-pct ml-auto">68%</span>
+      </div>
+      <div class="progress-bar mt-8">
+        <div class="progress-fill" style="width:68%"></div>
+      </div>
+      <div class="subject-footer">
+        <span class="badge badge-blue">In Progress</span>
+        <span class="text-xs text-muted">Last studied yesterday</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Recent Quizzes -->
+  <div class="card">
+    <div class="section-header">
+      <div class="section-title">
+        <span class="dot"></span>
+        Recent Quizzes
+      </div>
+      <a class="link-btn" href="quizzes.html">View All →</a>
+    </div>
+    <table class="ll-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Subject</th>
+          <th>Date</th>
+          <th>Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="fw-600">Photosynthesis & Cellular Respiration</td>
+          <td><span class="badge badge-green">Biology</span></td>
+          <td class="text-muted">Nov 13, 2026</td>
+          <td class="text-success fw-600">92%</td>
+          <td><span class="badge badge-green">Passed</span></td>
+        </tr>
+        <tr>
+          <td class="fw-600">Integration by Parts</td>
+          <td><span class="badge badge-blue">Maths</span></td>
+          <td class="text-muted">Nov 12, 2026</td>
+          <td class="text-success fw-600">88%</td>
+          <td><span class="badge badge-green">Passed</span></td>
+        </tr>
+        <tr>
+          <td class="fw-600">Newton's Laws of Motion</td>
+          <td><span class="badge badge-cyan">Physics</span></td>
+          <td class="text-muted">Nov 11, 2026</td>
+          <td class="text-warning fw-600">74%</td>
+          <td><span class="badge badge-yellow">Review</span></td>
+        </tr>
+        <tr>
+          <td class="fw-600">World War I — Causes & Effects</td>
+          <td><span class="badge badge-yellow">History</span></td>
+          <td class="text-muted">Nov 10, 2026</td>
+          <td class="text-danger fw-600">61%</td>
+          <td><span class="badge badge-red">Retry</span></td>
+        </tr>
+        <tr>
+          <td class="fw-600">Periodic Table & Chemical Bonding</td>
+          <td><span class="badge badge-purple">Chemistry</span></td>
+          <td class="text-muted">Nov 9, 2026</td>
+          <td class="text-success fw-600">85%</td>
+          <td><span class="badge badge-green">Passed</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /main -->
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<script src="js/shared.js"></script>
+<script>
+  /* ── Streak Calendar ── */
+  function buildStreakCalendar() {
+    const cal = document.getElementById('streak-calendar');
+    if (!cal) return;
+    // Activity levels for days 1-30 (days 1-13 have activity)
+    const activity = {
+      1:3, 2:2, 3:3, 4:1, 5:3, 6:2, 7:3,
+      8:2, 9:3, 10:1, 11:2, 12:3, 13:3,
+    };
+    cal.innerHTML = '';
+    for (let d = 1; d <= 30; d++) {
+      const lv = activity[d] || 0;
+      const cell = document.createElement('div');
+      cell.className = `streak-day lv${lv}`;
+      cell.title = `Nov ${d}: ${lv ? ['Low','Medium','High'][lv-1]+' activity' : 'No activity'}`;
+      const num = document.createElement('span');
+      num.textContent = d;
+      cell.appendChild(num);
+      cal.appendChild(cell);
+    }
+  }
+
+  /* ── Toggle Plan Item ── */
+  function toggleCheck(item) {
+    const btn = item.querySelector('.plan-check');
+    const isDone = item.classList.toggle('done');
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓' : '';
+  }
+
+  buildStreakCalendar();
+</script>
+</body>
+</html>

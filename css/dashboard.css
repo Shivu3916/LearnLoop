@@ -1,0 +1,264 @@
+/* ══════════════════════════════════════════════════
+   LearnLoop — Dashboard Styles
+   css/dashboard.css
+   ══════════════════════════════════════════════════ */
+
+/* ── Plan Items (Today's Plan) ── */
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.plan-item:hover {
+  border-color: var(--border);
+  background: rgba(26, 110, 255, 0.08);
+  transform: translateX(2px);
+}
+
+.plan-item.done {
+  opacity: 0.7;
+}
+
+.plan-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  color: #fff;
+  font-size: 12px;
+}
+
+.plan-item.done .plan-check,
+.plan-check.checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.plan-check:after {
+  content: '✓';
+  display: none;
+}
+
+.plan-item.done .plan-check:after,
+.plan-check.checked:after {
+  display: block;
+}
+
+.plan-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.plan-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.plan-item.done .plan-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.plan-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Right Column Stack ── */
+.right-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Activity / Streak Calendar ── */
+.streak-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.streak-day {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--bg-card2);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.streak-day.lv0 { background: rgba(255, 255, 255, 0.03); }
+.streak-day.lv1 { background: rgba(26, 110, 255, 0.2); color: var(--text-secondary); }
+.streak-day.lv2 { background: rgba(26, 110, 255, 0.45); color: #fff; border-color: rgba(26, 110, 255, 0.4); }
+.streak-day.lv3 { background: var(--accent); color: #fff; box-shadow: 0 0 10px var(--accent-glow); font-weight: 700; border-color: var(--cyan); }
+.streak-day.today { outline: 2px solid var(--cyan); outline-offset: 1px; }
+
+.streak-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.legend-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+.legend-cell.lv0 { background: rgba(255, 255, 255, 0.03); }
+.legend-cell.lv1 { background: rgba(26, 110, 255, 0.2); }
+.legend-cell.lv2 { background: rgba(26, 110, 255, 0.45); }
+.legend-cell.lv3 { background: var(--accent); }
+
+/* ── Rings Grid ── */
+.rings-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ring-container {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.ring-container svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 5;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 150.796px;
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.ring-green { stroke: var(--success); }
+.ring-cyan { stroke: var(--cyan); }
+.ring-blue { stroke: var(--accent-light); }
+.ring-orange { stroke: var(--orange); }
+
+.ring-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ring-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ── Subject Cards ── */
+.subject-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.subject-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-blue);
+}
+
+.subject-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.subject-emoji {
+  font-size: 26px;
+}
+
+.subject-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subject-cards-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.subject-pct {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.subject-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+

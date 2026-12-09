@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Subjects — LearnLoop</title>
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/subjects.css" />
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">🔁</div>
+    <a class="logo-text" href="index.html">LearnLoop</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <a class="nav-item" data-page="index.html"        href="index.html">       <span class="icon">🏠</span> Dashboard</a>
+    <a class="nav-item" data-page="subjects.html"     href="subjects.html">    <span class="icon">📚</span> My Subjects</a>
+    <a class="nav-item" data-page="flashcards.html"   href="flashcards.html">  <span class="icon">🧠</span> Flashcards</a>
+    <a class="nav-item" data-page="quizzes.html"      href="quizzes.html">     <span class="icon">✏️</span> Quizzes <span class="nav-badge">3</span></a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Progress</div>
+    <a class="nav-item" data-page="analytics.html"    href="analytics.html">   <span class="icon">📈</span> Analytics</a>
+    <a class="nav-item" data-page="schedule.html"     href="schedule.html">    <span class="icon">📅</span> Schedule</a>
+    <a class="nav-item" data-page="achievements.html" href="achievements.html"><span class="icon">🏆</span> Achievements</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Settings</div>
+    <a class="nav-item" data-page="settings.html"     href="settings.html">    <span class="icon">⚙️</span> Preferences</a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">S</div>
+      <div class="user-info">
+        <div class="user-name">Student</div>
+        <div class="user-role">Free Plan</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1 class="page-title">My Subjects 📚</h1>
+      <p class="page-subtitle">Manage your study subjects and track progress</p>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-primary" onclick="openAddModal()">＋ Add Subject</button>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Search subjects…" id="subjectSearch" oninput="filterBySearch(this.value)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(26,110,255,.15);color:var(--accent);">📚</div>
+      <div class="stat-info">
+        <div class="stat-value">6</div>
+        <div class="stat-label">Total Subjects</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(0,230,118,.12);color:var(--success);">🃏</div>
+      <div class="stat-info">
+        <div class="stat-value">270</div>
+        <div class="stat-label">Active Cards</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(255,152,0,.12);color:var(--orange);">📊</div>
+      <div class="stat-info">
+        <div class="stat-value">63%</div>
+        <div class="stat-label">Avg Progress</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(156,39,176,.12);color:var(--purple);">📅</div>
+      <div class="stat-info">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Due Today</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-pill active" data-filter="all"        onclick="setFilter(this,'all')">All</button>
+    <button class="filter-pill"        data-filter="Sciences"   onclick="setFilter(this,'Sciences')">Sciences</button>
+    <button class="filter-pill"        data-filter="Mathematics"onclick="setFilter(this,'Mathematics')">Mathematics</button>
+    <button class="filter-pill"        data-filter="Humanities" onclick="setFilter(this,'Humanities')">Humanities</button>
+    <button class="filter-pill"        data-filter="Computing"  onclick="setFilter(this,'Computing')">Computing</button>
+  </div>
+
+  <!-- SUBJECT CARDS GRID -->
+  <div class="subject-cards-grid" id="subjectGrid">
+
+    <!-- Biology -->
+    <div class="subject-detail-card" data-category="Sciences" data-name="Biology"
+         style="--card-color:#00e676;">
+      <div class="subject-card-header">
+        <div class="subject-icon" style="background:rgba(0,230,118,.15);">🌱</div>
+        <div class="subject-meta">
+          <h3 class="subject-name">Biology</h3>
+          <span class="badge badge-success">Sciences</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" style="width:75%;background:var(--success);"></div>
+        </div>
+        <span class="progress-pct">75%</span>
+      </div>
+      <div class="subject-stats-row">
+        <span>🃏 48 cards</span>
+        <span>📖 6 chapters</span>
+        <span>🎯 82% accuracy</span>
+      </div>
+      <div class="subject-card-footer">
+        <span class="last-studied">Last studied: 2 days ago</span>
+        <div class="subject-actions">
+          <a class="btn btn-sm btn-secondary" href="flashcards.html">🧠 Flashcards</a>
+          <button class="btn btn-sm btn-primary" onclick="openAIQuizFor('Biology')">✏️ Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Physics -->
+    <div class="subject-detail-card" data-category="Sciences" data-name="Physics"
+         style="--card-color:#ffd740;">
+      <div class="subject-card-header">
+        <div class="subject-icon" style="background:rgba(255,215,64,.12);">⚡</div>
+        <div class="subject-meta">
+          <h3 class="subject-name">Physics</h3>
+          <span class="badge badge-warning">Sciences</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" style="width:60%;background:var(--warning);"></div>
+        </div>
+        <span class="progress-pct">60%</span>
+      </div>
+      <div class="subject-stats-row">
+        <span>🃏 62 cards</span>
+        <span>📖 8 chapters</span>
+        <span>🎯 71% accuracy</span>
+      </div>
+      <div class="subject-card-footer">
+        <span class="last-studied">Last studied: 2 days ago</span>
+        <div class="subject-actions">
+          <a class="btn btn-sm btn-secondary" href="flashcards.html">🧠 Flashcards</a>
+          <button class="btn btn-sm btn-primary" onclick="openAIQuizFor('Physics')">✏️ Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mathematics -->
+    <div class="subject-detail-card" data-category="Mathematics" data-name="Mathematics"
+         style="--card-color:#1a6eff;">
+      <div class="subject-card-header">
+        <div class="subject-icon" style="background:rgba(26,110,255,.15);">📐</div>
+        <div class="subject-meta">
+          <h3 class="subject-name">Mathematics</h3>
+          <span class="badge badge-primary">Mathematics</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" style="width:85%;background:var(--accent);"></div>
+        </div>
+        <span class="progress-pct">85%</span>
+      </div>
+      <div class="subject-stats-row">
+        <span>🃏 35 cards</span>
+        <span>📖 5 chapters</span>
+        <span>🎯 90% accuracy</span>
+      </div>
+      <div class="subject-card-footer">
+        <span class="last-studied">Last studied: 2 days ago</span>
+        <div class="subject-actions">
+          <a class="btn btn-sm btn-secondary" href="flashcards.html">🧠 Flashcards</a>
+          <button class="btn btn-sm btn-primary" onclick="openAIQuizFor('Mathematics')">✏️ Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chemistry -->
+    <div class="subject-detail-card" data-category="Sciences" data-name="Chemistry"
+         style="--card-color:#ff4466;">
+      <div class="subject-card-header">
+        <div class="subject-icon" style="background:rgba(255,68,102,.12);">🧪</div>
+        <div class="subject-meta">
+          <h3 class="subject-name">Chemistry</h3>
+          <span class="badge badge-danger">Sciences</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" style="width:50%;background:var(--danger);"></div>
+        </div>
+        <span class="progress-pct">50%</span>
+      </div>
+      <div class="subject-stats-row">
+        <span>🃏 54 cards</span>
+        <span>📖 7 chapters</span>
+        <span>🎯 68% accuracy</span>
+      </div>
+      <div class="subject-card-footer">
+        <span class="last-studied">Last studied: 2 days ago</span>
+        <div class="subject-actions">
+          <a class="btn btn-sm btn-secondary" href="flashcards.html">🧠 Flashcards</a>
+          <button class="btn btn-sm btn-primary" onclick="openAIQuizFor('Chemistry')">✏️ Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="subject-detail-card" data-category="Humanities" data-name="History"
+         style="--card-color:#ff9800;">
+      <div class="subject-card-header">
+        <div class="subject-icon" style="background:rgba(255,152,0,.12);">🏛️</div>
+        <div class="subject-meta">
+          <h3 class="subject-name">History</h3>
+          <span class="badge badge-orange">Humanities</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" style="width:40%;background:var(--orange);"></div>
+        </div>
+        <span class="progress-pct">40%</span>
+      </div>
+      <div class="subject-stats-row">
+        <span>🃏 29 cards</span>
+        <span>📖 4 chapters</span>
+        <span>🎯 75% accuracy</span>
+      </div>
+      <div class="subject-card-footer">
+        <span class="last-studied">Last studied: 2 days ago</span>
+        <div class="subject-actions">
+          <a class="btn btn-sm btn-secondary" href="flashcards.html">🧠 Flashcards</a>
+          <button class="btn btn-sm btn-primary" onclick="openAIQuizFor('History')">✏️ Quiz</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Computer Science -->
+    <div class="subject-detail-card" data-category="Computing" data-name="Computer Science"
+         style="--card-color:#9c27b0;">
+      <div class="subject-card-header">
+        <div class="subject-icon" style="background:rgba(156,39,176,.15);">💻</div>
+        <div class="subject-meta">
+          <h3 class="subject-name">Computer Science</h3>
+          <span class="badge badge-purple">Computing</span>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" style="width:68%;background:var(--purple);"></div>
+        </div>
+        <span class="progress-pct">68%</span>
+      </div>
+      <div class="subject-stats-row">
+        <span>🃏 41 cards</span>
+        <span>📖 6 chapters</span>
+        <span>🎯 85% accuracy</span>
+      </div>
+      <div class="subject-card-footer">
+        <span class="last-studied">Last studied: 2 days ago</span>
+        <div class="subject-actions">
+          <a class="btn btn-sm btn-secondary" href="flashcards.html">🧠 Flashcards</a>
+          <button class="btn btn-sm btn-primary" onclick="openAIQuizFor('Computer Science')">✏️ Quiz</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /subject-cards-grid -->
+
+</div><!-- /main -->
+
+<!-- ══ ADD SUBJECT MODAL ══ -->
+<div class="modal-overlay" id="addSubjectModal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">＋ Add New Subject</h2>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Subject Name</label>
+        <input type="text" class="form-input" id="newSubjectName" placeholder="e.g. Economics" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-input" id="newSubjectCategory">
+          <option value="Sciences">Sciences</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Humanities">Humanities</option>
+          <option value="Computing">Computing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pick an Emoji Icon</label>
+        <div class="emoji-picker" id="emojiPicker">
+          <span class="emoji-opt selected" onclick="pickEmoji(this)">📗</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🔬</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🌍</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🎨</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🎵</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">💡</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🧮</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">📜</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🌐</span>
+          <span class="emoji-opt" onclick="pickEmoji(this)">🏋️</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-input form-textarea" id="newSubjectDesc" placeholder="Brief description of this subject…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeAddModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="addSubject()">＋ Add Subject</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<script src="js/shared.js"></script>
+<script>
+  /* ── Filter state ── */
+  let currentFilter = 'all';
+  let currentSearch = '';
+  let selectedEmoji  = '📗';
+
+  function setFilter(btn, category) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = category;
+    applyFilters();
+  }
+
+  function filterBySearch(val) {
+    currentSearch = val.toLowerCase();
+    applyFilters();
+  }
+
+  function applyFilters() {
+    document.querySelectorAll('.subject-detail-card').forEach(card => {
+      const matchCat  = currentFilter === 'all' || card.dataset.category === currentFilter;
+      const matchName = card.dataset.name.toLowerCase().includes(currentSearch);
+      card.style.display = (matchCat && matchName) ? '' : 'none';
+    });
+  }
+
+  /* ── Modal ── */
+  function openAddModal()  { document.getElementById('addSubjectModal').classList.add('active'); }
+  function closeAddModal() { document.getElementById('addSubjectModal').classList.remove('active'); }
+  function closeModalOutside(e) { if (e.target.id === 'addSubjectModal') closeAddModal(); }
+
+  /* ── Emoji picker ── */
+  function pickEmoji(el) {
+    document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedEmoji = el.textContent;
+  }
+
+  /* ── Add subject ── */
+  function addSubject() {
+    const name = document.getElementById('newSubjectName').value.trim();
+    if (!name) { showToast('Please enter a subject name.', 'error'); return; }
+    const category = document.getElementById('newSubjectCategory').value;
+    closeAddModal();
+    showToast(`"${name}" added successfully! 🎉`, 'success');
+    /* Reset form */
+    document.getElementById('newSubjectName').value = '';
+    document.getElementById('newSubjectDesc').value = '';
+  }
+
+  /* ── Toast ── */
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (type === 'error' ? ' toast-error' : '');
+    setTimeout(() => t.className = 'toast', 3000);
+  }
+</script>
+</body>
+</html>
